@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수원여자대학교 미디어디자인전공 | Media Design Major</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Space Grotesk Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                        display: ['Space Grotesk', 'Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#07080C',
+                            900: '#0B0D12',
+                            800: '#131620',
+                            700: '#1C202E',
+                        },
+                        brand: {
+                            violet: '#7C3AED',
+                            cyan: '#06B6D4',
+                            pink: '#EC4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Base Aesthetics */
+        body {
+            background-color: #0B0D12;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Architectural Grid Background */
+        .bg-grid-pattern {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-card {
+            background: rgba(19, 22, 32, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(124, 58, 237, 0.45);
+            box-shadow: 0 12px 32px -8px rgba(124, 58, 237, 0.25);
+            transform: translateY(-4px);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #A78BFA 0%, #38BDF8 50%, #22D3EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Keyframes for Generative Art Thumbnails */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-brand-violet selection:text-white">
+
+    <!-- Sticky Top Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-violet to-brand-cyan flex items-center justify-center shadow-lg shadow-brand-violet/30 group-hover:scale-105 transition-transform">
+                        <span class="font-display font-bold text-white text-lg tracking-tighter">MD</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs text-slate-400 font-medium tracking-tight">수원여자대학교 시각디자인과</span>
+                        <span class="text-base sm:text-lg font-bold text-white tracking-tight">미디어디자인전공</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-white transition-colors py-2">전공소개</a>
+                    <a href="#curriculum" class="hover:text-white transition-colors py-2">교육과정</a>
+                    <a href="#works" class="hover:text-white transition-colors py-2">학생작품</a>
+                    <a href="#career" class="hover:text-white transition-colors py-2">진로·글로벌</a>
+                    <a href="#track-finder" class="hover:text-brand-cyan transition-colors py-2 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                        적성 트랙 테스트
+                    </a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openInquiryModal()" class="px-4 py-2.5 sm:px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all hover:border-brand-cyan/50 active:scale-95">
+                        입학·전공 문의
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+         <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900/95 backdrop-blur-xl border-b border-white/10 px-6 py-4 space-y-3">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">전공소개 (About)</a>
+            <a href="#curriculum" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">교육과정 (Curriculum)</a>
+            <a href="#works" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">학생작품 (Archive)</a>
+            <a href="#career" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">진로·글로벌 (Career)</a>
+            <a href="#track-finder" class="block py-2 text-brand-cyan font-semibold mobile-link">✨ 나에게 맞는 트랙 찾기</a>
+        </div>
+
+        </header>
+
+    <!-- 1. Hero Section with Interactive Canvas -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Interactive Node Network Canvas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        
+        <!-- Ambient Radial Glows -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-brand-violet/25 rounded-full blur-[128px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-brand-cyan/20 rounded-full blur-[128px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8">
+                <span class="w-2 h-2 rounded-full bg-brand-cyan"></span>
+                <span class="text-xs sm:text-sm font-medium text-slate-300 tracking-wide">SUWON WOMEN'S UNIVERSITY · MEDIA DESIGN</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.12] mb-6">
+                DESIGNING THE NEXT<br>
+                <span class="text-gradient">DIGITAL EXPERIENCE</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 font-normal leading-relaxed mb-10 break-keep">
+                사용자 중심의 <strong class="text-white font-semibold">UI/UX 디자인</strong>부터 감각적인 <strong class="text-white font-semibold">영상·모션그래픽</strong>, 인터랙티브 웹 미디어까지.<br class="hidden sm:inline">
+                수원여자대학교 미디어디자인전공에서 디지털 시대를 이끄는 크리에이터로 성장하세요.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#works" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-violet to-brand-cyan text-white font-bold text-base shadow-lg shadow-brand-violet/30 hover:shadow-brand-cyan/40 transition-all hover:-translate-y-0.5">
+                    학생 포트폴리오 감상하기
+                </a>
+                <a href="#curriculum" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-dark-800/80 hover:bg-dark-700 border border-white/15 text-white font-semibold text-base backdrop-blur-md transition-all">
+                    커리큘럼 로드맵 보기
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="mt-16 sm:mt-24 flex flex-col items-center gap-2 text-slate-500 animate-bounce">
+                <span class="text-xs font-display tracking-widest uppercase">Scroll</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About & Core Pillars Section -->
+    <section id="about" class="py-24 sm:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-3xl mb-16">
+                <span class="font-display text-sm font-bold tracking-widest text-brand-cyan uppercase block mb-3">01 / ABOUT MAJOR</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6 break-keep">
+                    실무 중심의 디지털 미디어 융합 교육,<br>
+                    <span class="text-slate-400">아이디어를 살아 움직이는 경험으로.</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed break-keep">
+                    수원여자대학교 미디어디자인전공은 급변하는 디지털 플랫폼 환경에 맞춰 기획력과 조형 감각, 최신 제작 툴 역량을 겸비한 현장 맞춤형 디자이너를 양성합니다.
+                </p>
+            </div>
+
+            <!-- Key Metrics / Stats Bar -->
+            <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
+                        <span class="counter" data-target="3">0</span>+1<span class="text-brand-cyan text-2xl ml-1">년제</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-200 mb-1">학사학위 전공심화 연계</p>
+                    <p class="text-xs text-slate-400">3년 전문학사 취득 후 1년 심화과정으로 4년제 학사학위 취득 가능</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
+                        <span class="counter" data-target="160">0</span><span class="text-brand-violet text-2xl ml-1">시간</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-200 mb-1">가족회사 현장실습</p>
+                    <p class="text-xs text-slate-400">디자인 에이전시 및 IT 기업과의 산학협력 실무 인턴십 운영</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
+                        <span class="counter" data-target="4">0</span><span class="text-brand-cyan text-2xl ml-1">대 트랙</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-200 mb-1">특화 직무 포트폴리오</p>
+                    <p class="text-xs text-slate-400">UI/UX · 영상모션 · 웹인터랙티브 · 브랜드콘텐츠 집중 교육</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
+                        <span class="counter" data-target="100">0</span><span class="text-brand-violet text-2xl ml-1">%</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-200 mb-1">실습실·최신 장비 지원</p>
+                    <p class="text-xs text-slate-400">iMac 전용 스튜디오, 영상 촬영 장비, Adobe CC 및 프로토타이핑 툴</p>
+                </div>
+            </div>
+            
+            <!-- 4 Core Track Pillars -->
+            <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-violet/20 border border-brand-violet/40 flex items-center justify-center text-brand-violet mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">UI/UX · 프로덕트 디자인</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6 break-keep">
+                            사용자 리서치와 데이터 분석을 바탕으로 모바일 앱과 웹 서비스의 직관적인 인터페이스와 사용자 경험을 설계합니다.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">Figma</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">Design System</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">UX Research</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">영상 · 모션그래픽</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6 break-keep">
+                            타이포그래피 모션, 2D/3D 애니메이션, 브랜드 필름 및 뉴미디어 영상 콘텐츠 기획과 연출 역량을 키웁니다.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">After Effects</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">Premiere Pro</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">3D Motion</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-pink-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">웹 퍼블리싱 · 인터랙티브</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6 break-keep">
+                            디자인 시안을 실제 작동하는 반응형 웹사이트로 구현하는 프론트엔드 퍼블리싱과 인터랙션 기술을 학습합니다.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">HTML5 / CSS3</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">JavaScript</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">Web Builder</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">디지털 브랜딩 · 콘텐츠</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6 break-keep">
+                            브랜드 아이덴티티(BI/BX) 구축부터 SNS 뉴미디어 콘텐츠, 생성형 AI 활용 비주얼 크리에이티브까지 아우릅니다.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">Brand Identity</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">AI Creative</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 font-medium">Contents</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Curriculum Roadmap Section -->
+    <section id="curriculum" class="py-24 sm:py-32 bg-dark-950/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="font-display text-sm font-bold tracking-widest text-brand-violet uppercase block mb-3">02 / CURRICULUM ROADMAP</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight break-keep">
+                        단계별 체계적 성장 커리큘럼
+                    </h2>
+                </div>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md break-keep">
+                    기초 시각 조형 감각부터 실무 캡스톤 프로젝트, 4학년 학사학위 전공심화까지 단계별로 완성되는 교육 로드맵을 확인하세요.
+                </p>
+            </div>
+
+            <!-- Interactive Year Tabs -->
+            <div class="reveal flex flex-wrap gap-2 sm:gap-3 mb-10" id="curriculum-tabs" role="tablist">
+                <button data-year="1" class="year-tab active px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-gradient-to-r from-brand-violet to-brand-cyan text-white shadow-lg shadow-brand-violet/25">
+                    1학년 · 기초 조형 및 디지털 툴
+                </button>
+                <button data-year="2" class="year-tab px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-dark-800 text-slate-400 hover:text-white border border-white/10">
+                    2학년 · UI/UX 및 영상·모션 심화
+                </button>
+                <button data-year="3" class="year-tab px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-dark-800 text-slate-400 hover:text-white border border-white/10">
+                    3학년 · 캡스톤디자인 및 포트폴리오
+                </button>
+                <button data-year="4" class="year-tab px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-dark-800 text-slate-400 hover:text-white border border-white/10">
+                    4학년 전공심화 · 융합 산학연구
+                </button>
+            </div>
+
+            <!-- Dynamic Curriculum Content Container -->
+            <div id="curriculum-content" class="reveal glass-card rounded-3xl p-6 sm:p-10">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Student Works Archive (Filterable Gallery + Modal) -->
+    <section id="works" class="py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="font-display text-sm font-bold tracking-widest text-brand-cyan uppercase block mb-3">03 / STUDENT ARCHIVE</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight break-keep">
+                        졸업작품 및 프로젝트 쇼케이스
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="work-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-white text-dark-900 transition-all">
+                        전체보기
+                    </button>
+                    <button data-filter="uiux" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-dark-800 text-slate-300 hover:text-white border border-white/10 transition-all">
+                        UI/UX
+                    </button>
+                    <button data-filter="motion" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-dark-800 text-slate-300 hover:text-white border border-white/10 transition-all">
+                        영상·모션
+                    </button>
+                    <button data-filter="branding" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-dark-800 text-slate-300 hover:text-white border border-white/10 transition-all">
+                        브랜딩·인터랙티브
+                    </button>
+                </div>
+            </div>
+
+            <!-- Works Grid -->
+            <div id="works-grid" class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards rendered dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Career & Global Program Section -->
+    <section id="career" class="py-24 sm:py-32 bg-dark-950/60 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-3xl mb-16">
+                <span class="font-display text-sm font-bold tracking-widest text-brand-violet uppercase block mb-3">04 / CAREER & GLOBAL</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4 break-keep">
+                    졸업 후 진로 및 산학·글로벌 역량 강화
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg break-keep">
+                    탄탄한 취업 네트워크와 해외 교류 프로그램을 통해 국내를 넘어 글로벌 무대에서 활약하는 미디어 디자이너로 도약합니다.
+                </p>
+            </div>
+
+            <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Career Paths (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-9">
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-brand-violet/20 text-brand-violet flex items-center justify-center text-sm font-display">01</span>
+                        주요 진출 분야 (Career Fields)
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-dark-900/80 border border-white/5 hover:border-brand-violet/40 transition-colors">
+                            <span class="text-xs font-display text-brand-cyan font-semibold">UI/UX & PRODUCT</span>
+                            <h4 class="text-base font-bold text-white mt-1 mb-2">UI/UX · 프로덕트 디자이너</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">IT 플랫폼 기업, 모바일 앱 에이전시, 핀테크·커머스 서비스 UX 설계</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-dark-900/80 border border-white/5 hover:border-brand-cyan/40 transition-colors">
+                            <span class="text-xs font-display text-brand-violet font-semibold">MOTION & VIDEO</span>
+                            <h4 class="text-base font-bold text-white mt-1 mb-2">영상 · 모션그래픽 디자이너</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">방송국, 영상 프로덕션, 광고 대행사, 뉴미디어·유튜브 콘텐츠 제작사</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-dark-900/80 border border-white/5 hover:border-pink-500/40 transition-colors">
+                            <span class="text-xs font-display text-pink-400 font-semibold">WEB & INTERACTIVE</span>
+                            <h4 class="text-base font-bold text-white mt-1 mb-2">웹 디자이너 · 웹 퍼블리셔</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">디지털 에이전시, 기업 웹 구축 및 인터랙티브 프로모션 페이지 개발</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-dark-900/80 border border-white/5 hover:border-amber-500/40 transition-colors">
+                            <span class="text-xs font-display text-amber-400 font-semibold">BRAND & CONTENTS</span>
+                            <h4 class="text-base font-bold text-white mt-1 mb-2">브랜드 · 디지털 콘텐츠 디자이너</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">기업 인하우스 디자인팀, 캐릭터·굿즈·SNS 브랜딩 및 크리에이터 창업</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Industry & Global Programs (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="glass-card rounded-3xl p-7 flex-1 border-l-4 border-l-brand-cyan">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan text-xs font-bold mb-3">산학협력 · 현장실습</span>
+                        <h3 class="text-xl font-bold text-white mb-2">가족회사 연계 실무 인턴십</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed break-keep">
+                            수도권 우수 디자인 전문기업 및 IT 벤처기업과 협약하여 방학 및 학기 중 현장실습(160시간 이상)을 수행하며, 실무 프로젝트 참여 및 취업 연계를 적극 지원합니다.
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-7 flex-1 border-l-4 border-l-brand-violet">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-violet/15 text-brand-violet text-xs font-bold mb-3">글로벌 역량 강화</span>
+                        <h3 class="text-xl font-bold text-white mb-2">해외 전공탐방 & 복수학위 연계</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed break-keep">
+                            호주 퀸즐랜드공과대학교(QUT) 복수학위 및 편입 연계 프로그램, 해외 우수 디자인 페스티벌 및 글로벌 기업 탐방을 통해 국제적 디자인 감각을 넓힙니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Interactive Mini Track Recommender Section -->
+    <section id="track-finder" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="reveal glass-card rounded-3xl p-8 sm:p-12 border border-brand-violet/30 bg-gradient-to-br from-dark-800/90 via-dark-900/90 to-brand-violet/10">
+                <div class="text-center mb-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan text-xs font-bold mb-3">INTERACTIVE QUIZ</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3 break-keep">나에게 딱 맞는 미디어디자인 트랙 찾기</h2>
+                    <p class="text-sm sm:text-base text-slate-300 break-keep">평소 흥미 있는 분야를 선택하면 수원여대 미디어디자인전공의 추천 커리큘럼을 알려드려요!</p>
+                </div>
+
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Quiz content rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-dark-950 py-14 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-white/5">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-violet to-brand-cyan flex items-center justify-center font-display font-bold text-white text-sm">MD</div>
+                        <span class="text-white font-bold text-lg">수원여자대학교 시각디자인과 미디어디자인전공</span>
+                    </div>
+                    <p class="text-sm text-slate-400">경기도 수원시 권선구 온정로 72 (오목천동) 수원여자대학교 인제캠퍼스</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="openInquiryModal()" class="px-5 py-2.5 rounded-xl bg-brand-violet hover:bg-brand-violet/90 text-white text-sm font-semibold transition-colors">
+                        입학 상담 및 안내 신청
+                    </button>
+                    <a href="#" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-medium transition-colors">
+                        맨 위로 이동 ↑
+                    </a>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>© 2026 Suwon Women's University Department of Visual Design - Media Design Major. All rights reserved.</p>
+                <p>UI/UX · Motion Graphics · Interactive Web · Digital Branding</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'project-modal')">
+        <div class="modal-content glass-card bg-dark-900 border border-white/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+            <button onclick="closeModal('project-modal')" aria-label="모달 닫기" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                ✕
+            </button>
+            <div id="project-modal-body">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admission / Major Inquiry Modal -->
+    <div id="inquiry-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'inquiry-modal')">
+        <div class="modal-content glass-card bg-dark-900 border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
+            <button onclick="closeModal('inquiry-modal')" aria-label="모달 닫기" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                ✕
+            </button>
+            
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-violet/20 text-brand-violet text-xs font-bold mb-2">ADMISSION & CONSULTATION</span>
+            <h3 class="text-2xl font-bold text-white mb-2">입학 및 전공 상담 신청</h3>
+            <p class="text-sm text-slate-400 mb-6">수시·정시 전형 안내, 포트폴리오 준비, 전공심화과정 등 궁금한 점을 남겨주시면 친절히 안내해 드립니다.</p>
+
+            <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">이름 / 지원자 구분</label>
+                    <input type="text" required placeholder="예: 김수원 (고3 수험생 / 학부모)" class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/10 text-white text-sm focus:outline-none focus:border-brand-cyan">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">연락처 또는 이메일</label>
+                    <input type="text" required placeholder="010-0000-0000 또는 example@email.com" class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/10 text-white text-sm focus:outline-none focus:border-brand-cyan">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">관심 분야</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/10 text-white text-sm focus:outline-none focus:border-brand-cyan">
+                        <option value="입학전형">수시/정시 입학 전형 문의</option>
+                        <option value="커리큘럼">UI/UX · 영상모션 교육과정 문의</option>
+                        <option value="전공심화">4학년 학사학위 전공심화과정 문의</option>
+                        <option value="기타">기타 문의</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">문의 내용</label>
+                    <textarea rows="3" required placeholder="궁금하신 내용을 자유롭게 적어주세요." class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-white/10 text-white text-sm focus:outline-none focus:border-brand-cyan"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-violet to-brand-cyan text-white font-bold text-sm shadow-lg hover:opacity-95 transition-opacity">
+                    상담 신청 접수하기
+                </button>
+            </form>
+
+            <!-- Submission Feedback Message Box (No alert() used) -->
+            <div id="inquiry-success" class="hidden text-center py-8">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4 text-3xl">✓</div>
+                <h4 class="text-xl font-bold text-white mb-2">상담 신청이 완료되었습니다!</h4>
+                <p class="text-sm text-slate-300 mb-6">수원여자대학교 미디어디자인전공 담당자가 확인 후 빠르게 연락드리겠습니다.</p>
+                <button onclick="resetInquiryForm()" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        /* ==========================================================================
+           1. Hero Interactive Particle/Node Network Canvas
+           ========================================================================== */
+        (function initHeroCanvas() {
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const mouse = { x: null, y: null, radius: 150 };
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+                createParticles();
+            }
+
+            function createParticles() {
+                particles = [];
+                const count = Math.min(Math.floor((width * height) / 14000), 85);
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.6,
+                        vy: (Math.random() - 0.5) * 0.6,
+                        size: Math.random() * 2 + 1.2,
+                        color: i % 2 === 0 ? 'rgba(124, 58, 237, 0.7)' : 'rgba(6, 182, 212, 0.7)'
+                    });
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+
+            window.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            window.addEventListener('resize', resize);
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    // Draw particle
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    // Connect nearby particles
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 130) * 0.18})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Connect to mouse cursor
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = p.x - mouse.x;
+                        const dy = p.y - mouse.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < mouse.radius) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(6, 182, 212, ${(1 - dist / mouse.radius) * 0.45})`;
+                            ctx.lineWidth = 1.2;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('load', () => {
+                resize();
+                animate();
+            });
+        })();
+
+        /* ==========================================================================
+           2. Sticky Navbar & Mobile Menu Toggle
+           ========================================================================== */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('bg-dark-900/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-dark-900/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        /* ==========================================================================
+           3. Curriculum Roadmap Data & Tab Switching
+           ========================================================================== */
+        const curriculumData = {
+            "1": {
+                badge: "1ST YEAR · FOUNDATION",
+                title: "디지털 디자인 기초 조형 및 핵심 툴 마스터",
+                summary: "시각디자인의 기본 원리인 타이포그래피, 색채, 레이아웃 감각을 익히고 그래픽·영상·UI 기초 툴을 자유롭게 다루는 토대를 다집니다.",
+                tools: ["Adobe Illustrator", "Photoshop", "Figma 기초", "After Effects 기초", "기초 드로잉"],
+                outcome: "기초 시각 조형 포트폴리오 및 첫 디지털 그래픽·모션 습작 완성",
+                courses: [
+                    { name: "기초조형 및 색채실습", desc: "점·선·면의 구성 원리와 디지털 컬러 시스템 이해" },
+                    { name: "디지털타이포그래피", desc: "한글·영문 서체의 구조 파악 및 가독성 중심 에디토리얼·스크린 조판" },
+                    { name: "컴퓨터그래픽스 I·II", desc: "벡터 그래픽(Illustrator)과 비트맵 아트워크(Photoshop) 실무 테크닉" },
+                    { name: "기초영상 및 모션이해", desc: "스토리보드 기획부터 키프레임 애니메이션의 기초 원리 습득" }
+                ]
+            },
+            "2": {
+                badge: "2ND YEAR · INTENSIVE TRACKS",
+                title: "UI/UX 설계, 모션그래픽 및 웹 퍼블리싱 심화",
+                summary: "본격적인 미디어디자인 전공 트랙으로 진입하여 모바일 앱 UX 설계, 2D/3D 모션그래픽 제작, 반응형 웹 구현 능력을 심화합니다.",
+                tools: ["Figma Pro", "After Effects", "Premiere Pro", "HTML5 / CSS3", "Blender 3D"],
+                outcome: "실제 구동 가능한 모바일 앱 프로토타입, 브랜드 모션 필름, 반응형 웹사이트 구축",
+                courses: [
+                    { name: "UI/UX 디자인스튜디오", desc: "사용자 페르소나 도출, 정보구조(IA) 설계, 와이어프레임 및 디자인 시스템 구축" },
+                    { name: "모션그래픽스", desc: "키네틱 타이포그래피, 인포그래픽 영상, 사운드 싱크 모션 연출" },
+                    { name: "웹퍼블리싱 및 인터랙션", desc: "시맨틱 HTML/CSS 코딩과 인터랙티브 웹 UI 구현 실습" },
+                    { name: "스마트콘텐츠디자인", desc: "모바일·태블릿·디지털 사이니지 등 멀티 디바이스 환경 맞춤형 콘텐츠 기획" }
+                ]
+            },
+            "3": {
+                badge: "3RD YEAR · CAPSTONE & CAREER",
+                title: "캡스톤디자인, 산학실습 및 졸업작품 아카이빙",
+                summary: "3년간 축적한 역량을 집약하여 실제 사회·기업의 문제를 해결하는 캡스톤 프로젝트를 수행하고, 취업 직결형 개인 포트폴리오를 완성합니다.",
+                tools: ["Full Design Stack", "Web Builder / React", "AI Creative Tools", "Prototyping"],
+                outcome: "졸업전시회(On/Offline) 출품작, 개인 포트폴리오 웹사이트, 가족회사 현장실습 수료",
+                courses: [
+                    { name: "미디어캡스톤디자인", desc: "팀 기반 실무 프로젝트 기획부터 프로토타입 개발, 사용성 테스트까지 전 과정 수행" },
+                    { name: "졸업작품프로젝트", desc: "UI/UX, 영상·모션, 인터랙티브 웹 중 주력 트랙을 선정해 하이엔드 결과물 제작" },
+                    { name: "포트폴리오 및 취업세미나", desc: "직무 맞춤형 포트폴리오 북·웹사이트 구축 및 현직자 멘토링·모의면접" },
+                    { name: "현장실습 (산학협력)", desc: "협약 디자인 에이전시 및 IT 기업 현장에서 160시간 이상 실무 경험 체득" }
+                ]
+            },
+            "4": {
+                badge: "4TH YEAR · BACHELOR'S DEGREE (전공심화)",
+                title: "학사학위 전공심화 · 융합 미디어 연구 및 창업",
+                summary: "전문학사 졸업 후 1년간 심화 교육을 통해 4년제 학사학위를 취득하며, AI·XR·인터랙티브 아트 등 차세대 융합 미디어 프로젝트를 연구합니다.",
+                tools: ["Generative AI", "Interactive Media", "UX Strategy", "Service Design"],
+                outcome: "4년제 디자인학사 학위 취득, 국내외 디자인 어워드 출품 및 대학원 진학·창업 역량 확보",
+                courses: [
+                    { name: "융합미디어디자인연구", desc: "생성형 AI, 인터랙티브 설치, 메타버스·XR 등 최신 디지털 트렌드 융합 프로젝트" },
+                    { name: "UX전략 및 서비스디자인", desc: "비즈니스 모델과 연계된 엔드투엔드(End-to-End) 디지털 서비스 혁신 설계" },
+                    { name: "디지털브랜드 디렉팅", desc: "브랜드 전략 수립부터 멀티미디어 캠페인 아트 디렉팅 실무" },
+                    { name: "창업 및 공모전 프로젝트", desc: "레드닷·iF 등 글로벌 디자인 어워드 출품 및 스타트업 프로덕트 고도화" }
+                ]
+            }
+        };
+
+        function renderCurriculum(year) {
+            const data = curriculumData[year];
+            const container = document.getElementById('curriculum-content');
+            
+            container.innerHTML = `
+                <div class="flex flex-col lg:flex-row justify-between gap-8 pb-8 border-b border-white/10">
+                    <div class="max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan font-display text-xs font-bold mb-3">${data.badge}</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3 break-keep">${data.title}</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed break-keep">${data.summary}</p>
+                    </div>
+                    <div class="lg:w-80 bg-dark-900/90 rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 block mb-2">주요 활용 툴 & 기술</span>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${data.tools.map(t => `<span class="px-2.5 py-1 rounded-md bg-brand-violet/20 text-brand-violet border border-brand-violet/30 text-xs font-semibold">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-white/10">
+                            <span class="text-xs font-bold text-brand-cyan block mb-1">기대 성과 (Outcome)</span>
+                            <p class="text-xs text-slate-300 leading-relaxed">${data.outcome}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8">
+                    ${data.courses.map((c, idx) => `
+                        <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-white/15 transition-all">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-white/10 text-xs font-display font-bold flex items-center justify-center text-brand-cyan">0${idx + 1}</span>
+                                <h4 class="font-bold text-white text-base">${c.name}</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 pl-9 leading-relaxed break-keep">${c.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        document.querySelectorAll('.year-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.year-tab').forEach(b => {
+                    b.classList.remove('active', 'bg-gradient-to-r', 'from-brand-violet', 'to-brand-cyan', 'text-white', 'shadow-lg', 'shadow-brand-violet/25');
+                    b.classList.add('bg-dark-800', 'text-slate-400', 'border', 'border-white/10');
+                });
+                btn.classList.add('active', 'bg-gradient-to-r', 'from-brand-violet', 'to-brand-cyan', 'text-white', 'shadow-lg', 'shadow-brand-violet/25');
+                btn.classList.remove('bg-dark-800', 'text-slate-400', 'border', 'border-white/10');
+                renderCurriculum(btn.dataset.year);
+            });
+        });
+
+        // Initial render
+        renderCurriculum("1");
+
+         /* ==========================================================================
+           4. Student Works Archive Data, Generative Thumbnails & Modal
+           ========================================================================== */
+        const studentWorks = [
+            {
+                id: 1,
+                category: "uiux",
+                categoryLabel: "UI/UX DESIGN",
+                title: "MOODIFY : 감정 기반 AI 사운드스케이프 앱",
+                team: "3학년 캡스톤팀 (***, ***, ***)",
+                year: "2025 졸업전시 우수작",
+                tools: ["Figma", "After Effects", "Protopie"],
+                concept: "청년층의 수면 및 스트레스 관리를 위해 생체 리듬과 일기 텍스트를 분석해 맞춤형 앰비언트 사운드와 인터랙티브 비주얼을 제공하는 모바일 헬스케어 UX 프로젝트입니다.",
+                artStyle: "from-violet-600 via-indigo-700 to-cyan-600",
+                svgArt: `<svg viewBox="0 0 400 240" class="w-full h-full"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect width="400" height="240" fill="#111420"/><circle cx="200" cy="120" r="75" fill="url(#g1)" opacity="0.35"/><rect x="145" y="30" width="110" height="180" rx="22" fill="#1B2032" stroke="#38BDF8" stroke-width="2"/><circle cx="200" cy="105" r="32" fill="url(#g1)"/><rect x="165" y="152" width="70" height="8" rx="4" fill="#94A3B8" opacity="0.6"/><rect x="175" y="168" width="50" height="6" rx="3" fill="#64748B" opacity="0.5"/></svg>`
+            },
+            {
+                id: 2,
+                category: "motion",
+                categoryLabel: "MOTION GRAPHICS",
+                title: "SYNAPSE : 디지털 감각의 확장 타이틀 시퀀스",
+                team: "3학년 개인작 (이수빈)",
+                year: "2025 졸업전시 출품작",
+                tools: ["After Effects", "Cinema 4D", "Premiere Pro"],
+                concept: "아날로그 시각 예술이 디지털 픽셀과 신경망으로 재탄생하는 과정을 역동적인 키네틱 타이포그래피와 3D 오브제 모션으로 시각화한 90초 오프닝 쇼릴입니다.",
+                svgArt: `<svg viewBox="0 0 400 240" class="w-full h-full"><rect width="400" height="240" fill="#0E111A"/><polygon points="200,35 310,195 90,195" fill="none" stroke="#EC4899" stroke-width="2.5"/><polygon points="200,65 280,180 120,180" fill="none" stroke="#06B6D4" stroke-width="2"/><circle cx="200" cy="135" r="24" fill="#7C3AED" opacity="0.8"/><line x1="60" y1="120" x2="340" y2="120" stroke="#ffffff" stroke-opacity="0.15" stroke-dasharray="6 6"/></svg>`
+            },
+            {
+                id: 3,
+                category: "branding",
+                categoryLabel: "BRANDING & WEB",
+                title: "SUWON ROASTERS : 로컬 스페셜티 디지털 리브랜딩",
+                team: "2학년 산학연계팀 (정유진, 한소희)",
+                year: "산학협력 우수 프로젝트",
+                tools: ["Illustrator", "Figma", "HTML/CSS/JS"],
+                concept: "수원 화성 성곽의 조형미에서 영감을 받은 로고 시스템과 패키지 그래픽을 개발하고, 원두 취향 테스트가 가능한 인터랙티브 웹 스토어를 구축했습니다.",
+                svgArt: `<svg viewBox="0 0 400 240" class="w-full h-full"><rect width="400" height="240" fill="#131620"/><rect x="70" y="50" width="110" height="140" rx="14" fill="#F59E0B" opacity="0.2" stroke="#F59E0B" stroke-width="2"/><rect x="210" y="70" width="120" height="100" rx="14" fill="#1E293B" stroke="#A78BFA" stroke-width="2"/><circle cx="125" cy="110" r="26" fill="#F59E0B" opacity="0.8"/><path d="M230 130 Q270 85 310 130" stroke="#38BDF8" stroke-width="3" fill="none"/></svg>`
+            },
+            {
+                id: 4,
+                category: "uiux",
+                categoryLabel: "UI/UX DESIGN",
+                title: "GREENLOOP : 캠퍼스 제로웨이스트 리워드 플랫폼",
+                team: "3학년 캡스톤팀 (강민서, 윤채원)",
+                year: "2025 캡스톤디자인 대상",
+                tools: ["Figma", "Illustrator", "Maze UX"],
+                concept: "대학생들의 다회용기 사용을 독려하기 위해 NFC 텀블러 태깅과 교내 카페 포인트 적립, 탄소 절감 리포트를 직관적인 게이미피케이션 UI로 풀어냈습니다.",
+                svgArt: `<svg viewBox="0 0 400 240" class="w-full h-full"><rect width="400" height="240" fill="#0C1518"/><circle cx="200" cy="120" r="70" fill="none" stroke="#10B981" stroke-width="10" stroke-dasharray="310 130"/><circle cx="200" cy="120" r="45" fill="#10B981" opacity="0.2"/><text x="200" y="127" text-anchor="middle" fill="#34D399" font-family="sans-serif" font-weight="bold" font-size="22">84% ECO</text></svg>`
+            },
+            {
+                id: 5,
+                category: "motion",
+                categoryLabel: "MOTION GRAPHICS",
+                title: "UNTITLED 25 : 졸업전시회 인터랙티브 쇼케이스",
+                team: "졸업전시준비위원회 웹·영상팀",
+                year: "2025 졸업전시 메인 타이틀",
+                tools: ["After Effects", "Webflow", "Blender"],
+                concept: "정해지지 않은 무한한 가능성을 상징하는 'Untitled'를 주제로, 관람객의 스크롤과 마우스 움직임에 반응하는 웹 인트로 영상과 전시 아이덴티티를 제작했습니다.",
+                svgArt: `<svg viewBox="0 0 400 240" class="w-full h-full"><rect width="400" height="240" fill="#0B0D12"/><rect x="85" y="45" width="230" height="150" rx="16" fill="none" stroke="#7C3AED" stroke-width="2"/><circle cx="150" cy="120" r="36" fill="#06B6D4" opacity="0.5"/><circle cx="240" cy="120" r="46" fill="#7C3AED" opacity="0.5"/></svg>`
+            },
+            {
+                id: 6,
+                category: "branding",
+                categoryLabel: "INTERACTIVE MEDIA",
+                title: "ECHOES OF LIGHT : 사운드 반응형 웹 아트",
+                team: "4학년 전공심화 (송지현)",
+                year: "전공심화 연구 프로젝트",
+                tools: ["JavaScript", "Web Audio API", "Canvas"],
+                concept: "마이크로 입력되는 주변 소리의 주파수와 데시벨을 실시간 분석해 화면 속 기하학적 파티클과 컬러 스펙트럼이 변화하는 브라우저 기반 인터랙티브 아트입니다.",
+                svgArt: `<svg viewBox="0 0 400 240" class="w-full h-full"><rect width="400" height="240" fill="#0F1019"/><g stroke="#38BDF8" stroke-width="2" fill="none"><ellipse cx="200" cy="120" rx="130" ry="40" transform="rotate(-15 200 120)"/><ellipse cx="200" cy="120" rx="130" ry="40" transform="rotate(15 200 120)" stroke="#EC4899"/><ellipse cx="200" cy="120" rx="130" ry="40" transform="rotate(75 200 120)" stroke="#A78BFA"/></g></svg>`
+            }
+        ];
+
+        function renderWorks(filter = "all") {
+            const grid = document.getElementById('works-grid');
+            const filtered = filter === "all" ? studentWorks : studentWorks.filter(w => w.category === filter);
+
+            grid.innerHTML = filtered.map(work => `
+                <article onclick="openProjectModal(${work.id})" class="glass-card rounded-3xl overflow-hidden cursor-pointer group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-dark-800 border-b border-white/5">
+                            <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                ${work.svgArt}
+                            </div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-dark-950/80 backdrop-blur-md border border-white/10 text-[11px] font-display font-bold text-brand-cyan">
+                                ${work.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-slate-400 font-medium block mb-1.5">${work.year}</span>
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors break-keep">${work.title}</h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed break-keep">${work.concept}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/5">
+                        <span class="text-xs text-slate-400 truncate max-w-[70%]">${work.team}</span>
+                        <span class="text-xs font-semibold text-white group-hover:translate-x-1 transition-transform">자세히 보기 →</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'text-dark-900');
+                    b.classList.add('bg-dark-800', 'text-slate-300', 'border', 'border-white/10');
+                });
+                btn.classList.add('active', 'bg-white', 'text-dark-900');
+                btn.classList.remove('bg-dark-800', 'text-slate-300', 'border', 'border-white/10');
+                renderWorks(btn.dataset.filter);
+            });
+        });
+
+        renderWorks("all");
+
+        function openProjectModal(id) {
+            const work = studentWorks.find(w => w.id === id);
+            if (!work) return;
+
+            const body = document.getElementById('project-modal-body');
+            body.innerHTML = `
+                <div class="h-56 sm:h-64 rounded-2xl overflow-hidden mb-6 border border-white/10">
+                    ${work.svgArt}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-brand-violet/20 text-brand-violet text-xs font-display font-bold">${work.categoryLabel}</span>
+                    <span class="text-xs text-slate-400 font-medium">${work.year}</span>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2 break-keep">${work.title}</h3>
+                <p class="text-sm text-brand-cyan font-medium mb-5">${work.team}</p>
+                
+                <div class="bg-dark-800/80 rounded-2xl p-5 border border-white/5 mb-6">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Project Overview & Concept</h4>
+                    <p class="text-sm text-slate-200 leading-relaxed break-keep">${work.concept}</p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">Tools & Technologies Used</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${work.tools.map(t => `<span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-white">${t}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('project-modal').classList.add('open');
+        }
+
+        /* ==========================================================================
+           5. Interactive Mini Track Recommender Quiz
+           ========================================================================== */
+        const trackOptions = [
+            {
+                id: "uiux",
+                icon: "📱",
+                label: "스마트폰 앱이나 웹사이트의 편리한 화면과 버튼 구조를 고민하는 게 재밌다",
+                trackName: "UI/UX · 프로덕트 디자인 트랙",
+                desc: "사용자의 불편함을 해결하고 직관적인 디지털 서비스를 설계하는 UI/UX 디자이너가 딱 맞아요!",
+                subjects: ["UI/UX 디자인스튜디오", "스마트콘텐츠디자인", "디자인시스템 실습"]
+            },
+            {
+                id: "motion",
+                icon: "🎬",
+                label: "감각적인 영상 편집, 3D 애니메이션, 음악에 맞춰 움직이는 그래픽이 좋다",
+                trackName: "영상 · 모션그래픽 트랙",
+                desc: "역동적인 시각 연출과 스토리텔링으로 시선을 사로잡는 모션그래픽·영상 크리에이터를 추천합니다!",
+                subjects: ["모션그래픽스", "기초영상 및 모션이해", "뉴미디어 영상연출"]
+            },
+            {
+                id: "web",
+                icon: "💻",
+                label: "내가 디자인한 화면을 직접 코딩해서 살아 움직이는 웹사이트로 만들고 싶다",
+                trackName: "웹 퍼블리싱 · 인터랙티브 미디어 트랙",
+                desc: "디자인 감각과 프론트엔드 구현 능력을 모두 갖춘 희소가치 높은 인터랙티브 웹 디자이너가 어울려요!",
+                subjects: ["웹퍼블리싱 및 인터랙션", "캡스톤디자인", "융합미디어디자인연구"]
+            },
+            {
+                id: "brand",
+                icon: "✨",
+                label: "브랜드 로고와 트렌디한 SNS 콘텐츠, AI 이미지를 활용해 독창적인 콘셉트를 잡고 싶다",
+                trackName: "디지털 브랜딩 · 콘텐츠 디자인 트랙",
+                desc: "브랜드의 고유한 스토리를 시각 언어로 풀어내는 디지털 브랜드·콘텐츠 디자이너 트랙을 추천해요!",
+                subjects: ["디지털타이포그래피", "디지털브랜드 디렉팅", "컴퓨터그래픽스"]
+            }
+        ];
+
+        function renderQuizOptions() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    ${trackOptions.map(opt => `
+                        <button onclick="selectQuizTrack('${opt.id}')" class="text-left p-5 rounded-2xl bg-dark-900/90 hover:bg-dark-800 border border-white/10 hover:border-brand-cyan transition-all group flex items-start gap-4">
+                            <span class="text-2xl shrink-0 mt-0.5 group-hover:scale-110 transition-transform">${opt.icon}</span>
+                            <span class="text-sm text-slate-200 font-medium leading-relaxed break-keep">${opt.label}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectQuizTrack(id) {
+            const result = trackOptions.find(o => o.id === id);
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-dark-950/90 rounded-2xl p-6 sm:p-8 border border-brand-cyan/40 text-center">
+                    <div class="text-4xl mb-3">${result.icon}</div>
+                    <span class="text-xs font-bold text-brand-cyan uppercase tracking-wider">추천 전공 트랙 결과</span>
+                    <h3 class="text-2xl font-bold text-white mt-1 mb-3">${result.trackName}</h3>
+                    <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-6 break-keep">${result.desc}</p>
+                    
+                    <div class="flex flex-wrap justify-center gap-2 mb-6">
+                        ${result.subjects.map(s => `<span class="px-3 py-1.5 rounded-xl bg-brand-violet/20 border border-brand-violet/30 text-xs font-semibold text-white">추천과목: ${s}</span>`).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="renderQuizOptions()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold">
+                            다시 테스트하기
+                        </button>
+                        <button onclick="openInquiryModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-violet to-brand-cyan text-white text-xs sm:text-sm font-bold">
+                            이 트랙으로 입학 상담받기
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        renderQuizOptions();
+
+        /* ==========================================================================
+           6. Modal Controls & Form Handling
+           ========================================================================== */
+        function openInquiryModal() {
+            document.getElementById('inquiry-modal').classList.add('open');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+        }
+
+        function closeModalOnBackdrop(e, modalId) {
+            if (e.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            document.getElementById('inquiry-form').classList.add('hidden');
+            document.getElementById('inquiry-success').classList.remove('hidden');
+        }
+
+        function resetInquiryForm() {
+            document.getElementById('inquiry-form').reset();
+            document.getElementById('inquiry-form').classList.remove('hidden');
+            document.getElementById('inquiry-success').classList.add('hidden');
+            closeModal('inquiry-modal');
+        }
+
+         /* ==========================================================================
+           7. Scroll Reveal & Animated Counters (IntersectionObserver)
+           ========================================================================== */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger counter animation if counters exist inside
+                    entry.target.querySelectorAll('.counter').forEach(counter => {
+                        if (counter.dataset.done) return;
+                        counter.dataset.done = "true";
+                        const target = +counter.dataset.target;
+                        const duration = 1200;
+                        const stepTime = Math.max(Math.floor(duration / target), 20);
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            current += Math.ceil(target / 30);
+                            if (current >= target) {
+                                counter.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = current;
+                            }
+                        }, stepTime);
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>

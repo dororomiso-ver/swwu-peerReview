@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>수원여자대학교 미디어디자인전공</title>
+  <meta name="description" content="수원여자대학교 시각디자인과 미디어디자인전공 소개 사이트">
+  <link rel="icon" href="images/swwu_symbol.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#about" class="skip">본문 바로가기</a>
+
+  <!-- ===== 헤더 ===== -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#home" class="logo">
+        <img src="images/swwu_symbol.png" alt="수원여자대학교 심볼" class="logo__icon">
+        <span class="logo__text">
+          <small>수원여자대학교 시각디자인과</small>
+          미디어디자인전공
+        </span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="주요 메뉴">
+        <a href="#about">전공소개</a>
+        <a href="#fields">진로분야</a>
+        <a href="#curriculum">교육과정</a>
+        <a href="#facility">교육환경</a>
+        <a href="#career">취업지원</a>
+        <a href="#gallery">졸업전시</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav__cta">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 메인 ===== -->
+    <section class="hero" id="home">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <span class="sticker sticker--pink">+Value 교육의 중심</span>
+          <h1>
+            실무형 <mark>미디어 콘텐츠</mark><br>
+            디자이너를<br>
+            키우는 곳
+          </h1>
+          <p>수원여자대학교 시각디자인과 <b>미디어디자인전공</b>에서는<br>
+            웹·모바일, 영상, 캐릭터, 브랜딩을 배우며 현장에서 바로 일하는 디자이너로 성장해요.</p>
+          <div class="hero__btns">
+            <a href="#fields" class="btn btn--red">✦ 진로 분야 살펴보기</a>
+            <a href="#curriculum" class="btn btn--line">교육과정 보기</a>
+          </div>
+          <ul class="hero__facts">
+            <li><b>4년</b>학위과정</li>
+            <li><b>160시간</b>현장실습</li>
+            <li><b>복수학위</b>호주 QUT</li>
+          </ul>
+        </div>
+        <div class="hero__visual" aria-hidden="false">
+          <svg class="hero__art" viewBox="0 0 600 540" aria-hidden="true">
+            <!-- 학교 심볼의 삼색 리본 -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M-30 420 C 90 330, 200 470, 320 380 S 520 240, 640 270" stroke="#2B2B2B" stroke-width="44"/>
+              <path d="M-30 420 C 90 330, 200 470, 320 380 S 520 240, 640 270" stroke="#8E3A96" stroke-width="36"/>
+              <path d="M-30 378 C 90 288, 200 428, 320 338 S 520 198, 640 228" stroke="#2B2B2B" stroke-width="44"/>
+              <path d="M-30 378 C 90 288, 200 428, 320 338 S 520 198, 640 228" stroke="#FFB81C" stroke-width="36"/>
+              <path d="M-30 336 C 90 246, 200 386, 320 296 S 520 156, 640 186" stroke="#2B2B2B" stroke-width="44"/>
+              <path d="M-30 336 C 90 246, 200 386, 320 296 S 520 156, 640 186" stroke="#E4002B" stroke-width="36"/>
+            </g>
+            <!-- 무대가 되는 노란 원 -->
+            <circle cx="320" cy="290" r="200" fill="#FFE07A" stroke="#2B2B2B" stroke-width="4"/>
+            <circle cx="320" cy="290" r="200" fill="url(#dots)" opacity=".5"/>
+            <defs>
+              <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.2" fill="#fff"/></pattern>
+            </defs>
+            <!-- 은행잎 (교목) · 장미 꽃잎 (교화) -->
+            <g class="float f1" transform="translate(110 110) rotate(-20)"><path d="M0 0 C-16 -6 -24 -24 -19 -38 C-11 -33 -4 -35 0 -42 C4 -35 11 -33 19 -38 C24 -24 16 -6 0 0 Z" fill="#FFC72C" stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round"/><path d="M0 0 L0 14" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="float f2" transform="translate(545 120) rotate(25)"><path d="M0 0 C-16 -6 -24 -24 -19 -38 C-11 -33 -4 -35 0 -42 C4 -35 11 -33 19 -38 C24 -24 16 -6 0 0 Z" fill="#FFC72C" stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round"/><path d="M0 0 L0 14" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/></g>
+          </svg>
+
+          <div class="hero__mascot">
+            <div class="bubble">안녕! 나는 수원여대 캐릭터 <b>수니</b>야</div>
+            <img src="images/sooni_wave.png" alt="손을 흔드는 수원여대 캐릭터 수니와 고양이 앵구">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 전공소개 ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about__top">
+          <div class="section__head">
+            <span class="section__num">01</span>
+            <h2>전공소개</h2>
+            <p class="section__desc">미디어디자인전공(구 디지털디자인전공)은 디지털 환경 변화에 맞춰 다양한 매체를 활용하는 콘텐츠 디자인을 단계별로 배워요. 웹·모바일, 영상, 캐릭터, 브랜딩까지 현장에서 바로 일할 수 있는 디자이너를 길러요.</p>
+          </div>
+          <div class="goals">
+            <b class="goals__title">교육목표</b>
+            <ul>
+              <li><span>01</span>현장 중심형 창의적 리더십</li>
+              <li><span>02</span>사회적 가치를 만드는 진취성</li>
+              <li><span>03</span>국제 트렌드에 맞춘 글로벌 감각</li>
+              <li><span>04</span>산학 중심의 실무능력</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== 전공 분야 ===== -->
+    <section class="section section--tint" id="fields">
+      <div class="container">
+        <div class="section__head">
+          <img class="head-emo head-emo--fields" src="images/emo_plane.png" alt="종이비행기를 탄 수니">
+          <span class="section__num">02</span>
+          <h2>진로 분야</h2>
+          <p class="section__desc">미디어디자인전공을 졸업하면 크게 4가지 분야로 진출해요. 분야를 누르면 관련 과목과 진출처를 볼 수 있어요.</p>
+        </div>
+        <div class="fields" role="tablist" aria-label="진로 분야">
+          <button class="field field--yellow is-active" role="tab" id="ft-adedit" aria-controls="fp-adedit" aria-selected="true" tabindex="0"><span class="field__icon">✎</span>광고 · 편집</button>
+          <button class="field field--pink" role="tab" id="ft-video" aria-controls="fp-video" aria-selected="false" tabindex="-1"><span class="field__icon">▶</span>영상</button>
+          <button class="field field--green" role="tab" id="ft-web" aria-controls="fp-web" aria-selected="false" tabindex="-1"><span class="field__icon">▢</span>웹 · 모바일</button>
+          <button class="field field--blue" role="tab" id="ft-charbrand" aria-controls="fp-charbrand" aria-selected="false" tabindex="-1"><span class="field__icon">☺</span>캐릭터 · 브랜드</button>
+        </div>
+        <div class="fpanel fpanel--yellow is-active" role="tabpanel" id="fp-adedit" aria-labelledby="ft-adedit" data-name="디지털 광고 · 편집디자인">
+          <div class="fpanel__intro">
+            <span class="fpanel__icon">✎</span>
+            <h4>디지털 광고 · 편집디자인</h4>
+            <p>광고와 책, 포스터처럼 정보를 보기 좋게 전달하는 분야예요. 타이포그래피와 레이아웃을 기초로 편집디자인과 인포그래픽을 배워요.</p>
+            <div class="fpanel__jobs"><b>졸업 후 이런 곳으로 진출해요</b><p>광고대행사 · 광고기획실 · 인쇄/편집회사 · 언론/출판사 · CI/BI(기업 · 브랜드 아이덴티티) 개발 전문회사 · 기업체 홍보실</p></div>
+          </div>
+          <div class="fpanel__courses">
+            <b>관련 과목</b>
+            <ul><li data-course="타이포그래피"><span>1학년</span>타이포그래피</li><li data-course="레이아웃디자인"><span>1학년</span>레이아웃디자인</li><li data-course="편집디자인"><span>2학년</span>편집디자인</li><li data-course="인포그래픽"><span>2학년</span>인포그래픽</li></ul>
+            <a href="#curriculum" class="fpanel__link">교육과정 표에서 ★ 과목 보기 →</a>
+          </div>
+        </div>
+        <div class="fpanel fpanel--pink" role="tabpanel" id="fp-video" aria-labelledby="ft-video" data-name="영상디자인" hidden>
+          <div class="fpanel__intro">
+            <span class="fpanel__icon">▶</span>
+            <h4>영상디자인</h4>
+            <p>움직이는 그래픽과 영상으로 이야기를 전하는 분야예요. 모션그래픽과 영상 편집부터 1인 미디어 방송 제작까지 배워요.</p>
+            <div class="fpanel__jobs"><b>졸업 후 이런 곳으로 진출해요</b><p>인터넷 방송국 · 케이블 TV/포스트 프로덕션 · UCC 멀티미디어 전문회사</p></div>
+          </div>
+          <div class="fpanel__courses">
+            <b>관련 과목</b>
+            <ul><li data-course="모션그래픽스"><span>2학년</span>모션그래픽스</li><li data-course="영상편집디자인"><span>2학년</span>영상편집디자인</li><li data-course="1인미디어방송제작"><span>3학년</span>1인미디어방송제작</li><li data-course="3D 모션그래픽"><span>3학년</span>3D 모션그래픽</li><li data-course="영상디자인프로젝트"><span>3학년</span>영상디자인프로젝트</li><li data-course="미디어 영상 프로젝트"><span>4학년</span>미디어 영상 프로젝트</li></ul>
+            <a href="#curriculum" class="fpanel__link">교육과정 표에서 ★ 과목 보기 →</a>
+          </div>
+        </div>
+        <div class="fpanel fpanel--green" role="tabpanel" id="fp-web" aria-labelledby="ft-web" data-name="웹 · 모바일디자인" hidden>
+          <div class="fpanel__intro">
+            <span class="fpanel__icon">▢</span>
+            <h4>웹 · 모바일디자인</h4>
+            <p>웹사이트와 앱 화면을 디자인하는 분야예요. 웹 · 모바일 디자인부터 AI 웹프로토타이핑, 웹퍼블리싱, 사용자경험(UX) 디자인까지 배워요.</p>
+            <div class="fpanel__jobs"><b>졸업 후 이런 곳으로 진출해요</b><p>웹 디자인 기업 · 웹 에이전시 · 모바일 디지털 콘텐츠 개발회사 · UI/UX디자인 회사</p></div>
+          </div>
+          <div class="fpanel__courses">
+            <b>관련 과목</b>
+            <ul><li data-course="웹디자인"><span>2학년</span>웹디자인</li><li data-course="모바일디자인"><span>2학년</span>모바일디자인</li><li data-course="AI 웹프로토타이핑"><span>2학년</span>AI 웹프로토타이핑</li><li data-course="웹퍼블리싱"><span>3학년</span>웹퍼블리싱</li><li data-course="AI 사용자경험디자인"><span>3학년</span>AI 사용자경험디자인</li><li data-course="UX/UI 프로젝트"><span>4학년</span>UX/UI 프로젝트</li></ul>
+            <a href="#curriculum" class="fpanel__link">교육과정 표에서 ★ 과목 보기 →</a>
+          </div>
+        </div>
+        <div class="fpanel fpanel--blue" role="tabpanel" id="fp-charbrand" aria-labelledby="ft-charbrand" data-name="캐릭터 · 브랜드디자인" hidden>
+          <div class="fpanel__intro">
+            <span class="fpanel__icon">☺</span>
+            <h4>캐릭터 · 브랜드디자인</h4>
+            <p>캐릭터와 브랜드를 만들고 일러스트, 애니메이션, 패키지로 키워가는 분야예요.</p>
+            <div class="fpanel__jobs"><b>졸업 후 이런 곳으로 진출해요</b><p>캐릭터 개발 전문회사 · 팬시디자인 회사 · 일러스트레이션 전문회사 · 게임 제작회사</p></div>
+          </div>
+          <div class="fpanel__courses">
+            <b>관련 과목</b>
+            <ul><li data-course="캐릭터디자인"><span>1학년</span>캐릭터디자인</li><li data-course="AI 일러스트레이션"><span>2학년</span>AI 일러스트레이션</li><li data-course="브랜드디자인"><span>2학년</span>브랜드디자인</li><li data-course="캐릭터애니메이션"><span>2학년</span>캐릭터애니메이션</li><li data-course="브랜드 패키지디자인"><span>4학년</span>브랜드 패키지디자인</li><li data-course="일러스트레이션 아트웍"><span>4학년</span>일러스트레이션 아트웍</li></ul>
+            <a href="#curriculum" class="fpanel__link">교육과정 표에서 ★ 과목 보기 →</a>
+          </div>
+        </div>
+        <p class="fields__src">※ 진로 분야와 진출처는 학과 ‘졸업 후 진로방향’ 자료를 따랐어요. 관련 과목은 과목명을 기준으로 묶었고, 실제 수업은 여러 분야를 함께 다뤄요.</p>
+      </div>
+    </section>
+
+    <!-- ===== 교육과정 ===== -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section__head">
+          <img class="head-emo head-emo--curriculum" src="images/emo_book.png" alt="책 읽는 수니">
+          <span class="section__num">03</span>
+          <h2>교육과정</h2>
+          <p class="section__desc">학년을 눌러 학기별 과목을 확인해 보세요. 모든 과목은 3학점(실습 2 · 이론 1)이에요.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="학년 선택">
+          <button class="tab is-active" role="tab" aria-selected="true" data-year="1">1학년</button>
+          <button class="tab" role="tab" aria-selected="false" data-year="2">2학년</button>
+          <button class="tab" role="tab" aria-selected="false" data-year="3">3학년</button>
+          <button class="tab" role="tab" aria-selected="false" data-year="4">4학년<small>학위과정</small></button>
+        </div>
+
+        <div class="panel is-active" data-panel="1" role="tabpanel">
+          <div class="semester">
+            <h4>1학기 <em>학과 공통 기초</em></h4>
+            <ul class="chips">
+              <li>아이디어발상</li><li>디자인글쓰기</li><li>컴퓨터그래픽</li><li>컴퓨터일러스트</li><li>디자인드로잉</li>
+            </ul>
+          </div>
+          <div class="semester">
+            <h4>2학기 <em>학과 공통 응용</em></h4>
+            <ul class="chips">
+              <li>캐릭터디자인</li><li>디자인리서치</li><li>색채디자인</li><li>타이포그래피</li><li>사진디자인</li><li>레이아웃디자인</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="2" role="tabpanel" hidden>
+          <div class="semester">
+            <h4>1학기 <em>전공 기초</em></h4>
+            <ul class="chips">
+              <li class="ai">AI 일러스트레이션</li><li>브랜드디자인</li><li>편집디자인</li><li>모션그래픽스</li><li>웹디자인</li><li>인포그래픽</li>
+            </ul>
+          </div>
+          <div class="semester">
+            <h4>2학기 <em>전공 응용</em></h4>
+            <ul class="chips">
+              <li>영상편집디자인</li><li>3D 그래픽스</li><li>캐릭터애니메이션</li><li class="ai">AI 웹프로토타이핑</li><li>모바일디자인</li><li>엔터테인먼트디자인</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="3" role="tabpanel" hidden>
+          <div class="semester">
+            <h4>1학기 <em>전공 심화</em></h4>
+            <ul class="chips">
+              <li>1인미디어방송제작</li><li>3D 모션그래픽</li><li class="ai">AI 서비스디자인</li><li>스마트미디어디자인</li><li>웹퍼블리싱</li>
+            </ul>
+          </div>
+          <div class="semester">
+            <h4>2학기 <em>전공 심화</em></h4>
+            <ul class="chips">
+              <li>캡스톤디자인</li><li class="ai">AI 사용자경험디자인</li><li>포트폴리오디자인</li><li>영상디자인프로젝트</li><li>창업과이미지메이킹</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="4" role="tabpanel" hidden>
+          <div class="semester">
+            <h4>1학기 <em>4년제 학위과정</em></h4>
+            <ul class="chips">
+              <li>UX/UI 프로젝트</li><li>브랜드 패키지디자인</li><li>일러스트레이션 아트웍</li>
+            </ul>
+          </div>
+          <div class="semester">
+            <h4>2학기 <em>4년제 학위과정</em></h4>
+            <ul class="chips">
+              <li>융합디자인 프로젝트</li><li>포트폴리오 프로젝트</li><li>미디어 영상 프로젝트</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="legend"><span class="chip-sample ai">AI</span> 생성형 AI 활용 과목 &nbsp; <span class="chip-sample star">★</span> 진로 분야에서 고른 분야의 관련 과목 <span id="dreamName"></span></p>
+      </div>
+    </section>
+
+    <!-- ===== 교육 환경 ===== -->
+    <section class="section section--tint" id="facility">
+      <div class="container">
+        <div class="section__head">
+          <img class="head-emo head-emo--facility" src="images/emo_vr.png" alt="VR 고글을 쓴 수니">
+          <span class="section__num">04</span>
+          <h2>교육 환경</h2>
+          <p class="section__desc">미디어디자인전공 수업은 미림관 5층과 6층에서 이뤄져요. 전공 전용 실습실과 스튜디오, 학생이 빌려 쓸 수 있는 장비를 갖추고 있어요.</p>
+        </div>
+
+        <div class="photos">
+          <figure class="photo-card">
+            <img src="images/room_class.jpg" alt="미디어디자인전공 강의실에서 컴퓨터로 실습 수업을 하는 모습">
+            <figcaption>컴퓨터 실습 수업</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/room_mac.jpg" alt="책상마다 맥북이 놓인 미디어디자인전공 강의실">
+            <figcaption>맥북으로 수업하는 강의실</figcaption>
+          </figure>
+        </div>
+
+        <div class="facility">
+          <div class="building" aria-label="미림관 미디어디자인전공 시설 배치">
+            <div class="building__roof"><span>미림관</span></div>
+            <div class="floor">
+              <span class="floor__no">6F</span>
+              <div class="room room--pink">
+                <b>606</b>
+                <h4>촬영 스튜디오</h4>
+                <p>DSLR 사진 촬영과 1인 크리에이터 영상 촬영을 할 수 있어요.</p>
+              </div>
+              <div class="room room--blue">
+                <b>613</b>
+                <h4>학생동아리 · 회의실</h4>
+                <p>취업 · 창업 동아리, 캡스톤디자인, 튜터링을 위한 학생 전용 회의실이에요.</p>
+              </div>
+            </div>
+            <div class="floor">
+              <span class="floor__no">5F</span>
+              <div class="room room--yellow room--wide">
+                <b>515 · 518 · 519</b>
+                <h4>전공 전용 디자인실습실</h4>
+                <p>학년별 최신 사양의 컴퓨터와 소프트웨어를 갖춘 미디어디자인전공 전용 실습실이에요.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rental">
+            <h3>실습 장비 대여</h3>
+            <p class="rental__desc">학생이 주도적으로 공부할 수 있도록 디자인 장비를 빌려줘요.</p>
+            <ul class="gear">
+              <li class="gear__big"><span class="gear__icon">💻</span><div><b>M1 맥북 에어</b><em>90대</em></div></li>
+              <li><span class="gear__icon">📷</span><div><b>DSLR 카메라</b><em>Canon EOS 700D · 750D</em></div></li>
+              <li><span class="gear__icon">📱</span><div><b>iPad</b><em>Air · Pro</em></div></li>
+              <li><span class="gear__icon">✏️</span><div><b>Wacom 태블릿</b></div></li>
+              <li><span class="gear__icon">🎥</span><div><b>스마트폰 촬영용 짐벌</b></div></li>
+              <li><span class="gear__icon">🎙️</span><div><b>방송용 웹캠</b></div></li>
+              <li><span class="gear__icon">🖨️</span><div><b>프린터</b><em>전 강의실 설치</em></div></li>
+            </ul>
+            <p class="rental__contact">대여 문의 · 학과사무실 <b>031-290-8335</b></p>
+          </div>
+        </div>
+        <p class="fields__src">출처: 수원여자대학교 시각디자인과 ‘교육시설 및 장비’ 페이지</p>
+      </div>
+    </section>
+
+    <!-- ===== 취업지원 ===== -->
+    <section class="section" id="career">
+      <div class="container">
+        <div class="section__head">
+          <img class="head-emo head-emo--career" src="images/emo_flag.png" alt="깃발을 든 수니">
+          <span class="section__num">05</span>
+          <h2>취업 지원</h2>
+          <p class="section__desc">졸업 후 바로 현장에서 일할 수 있도록 학과가 단계별로 도와줘요.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card__tag">FREE</span>
+            <h3>자격증 특강</h3>
+            <p>GTQ(포토샵·일러스트·인디자인), ACA(Adobe Certified Associate), 컬러리스트산업기사 특강을 무료로 운영해요.</p>
+          </article>
+          <article class="card">
+            <h3>모의면접</h3>
+            <p>졸업예정자를 대상으로 디자인 기업 CEO와 실무진을 초청해 실제처럼 면접을 연습해요.</p>
+          </article>
+          <article class="card">
+            <h3>진로취업 특강</h3>
+            <p>웹/모바일, 영상, 브랜드 경험디자인 분야 현직자에게 진로 설정과 취업 노하우를 들어요.</p>
+          </article>
+          <article class="card">
+            <h3>이력서 &amp; 자소서 특강</h3>
+            <p>자기 브랜딩과 스토리텔링으로 나를 잘 보여주는 이력서·자기소개서 작성법을 배워요.</p>
+          </article>
+        </div>
+
+        <div class="intern">
+          <div class="intern__num"><b>4</b>주<br><b>160</b>시간</div>
+          <div>
+            <h3>가족회사 현장실습</h3>
+            <p>학과와 협약을 맺은 가족회사에서 4주 동안 160시간 현장실습을 해요. 튜터링, CEO 초청 특강, 멘토링으로 현장 적응력도 미리 길러요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 졸업전시 ===== -->
+    <section class="section section--tint" id="gallery">
+      <div class="container">
+        <div class="section__head">
+          <img class="head-emo head-emo--gallery" src="images/emo_trophy.png" alt="트로피를 든 수니와 앵구">
+          <span class="section__num">06</span>
+          <h2>졸업전시회</h2>
+          <p class="section__desc">4년 동안의 배움이 모이는 곳. 졸업전시회는 학생들이 직접 기획하고 홈페이지까지 만들어요.</p>
+        </div>
+
+        <a class="exhibit exhibit--2026" href="https://default26.dothome.co.kr/index.html" target="_blank" rel="noopener">
+          <span class="exhibit__year">2026</span>
+          <div class="exhibit__text">
+            <span class="exhibit__tag">2026 졸업전시회</span>
+            <h3>기본값 : DEFAULT</h3>
+            <p>도구와 기술은 바뀌어도 흔들리지 않는 디자이너의 본질. 관찰 · 질문 · 생각 · 소통을 디자이너의 ‘기본값’으로 정의했어요.</p>
+            <p class="exhibit__place">고색 뉴지엄 B1 전시장</p>
+          </div>
+          <div class="exhibit__side">
+            <span class="exhibit__go">전시 사이트 보러가기 ↗</span>
+          </div>
+        </a>
+
+        <div class="capstone">
+          <div class="capstone__head">
+            <div>
+              <h3 class="sub-title">2026 캡스톤디자인 · 호매로 골목상권 프로젝트</h3>
+              <p>캡스톤디자인은 팀을 꾸려 실제 과제를 해결하는 수업이에요. 올해는 7개 팀이 수원 호매실 골목상권 ‘호매로’를 살리는 브랜드, 캐릭터, 굿즈, 앱, 영상을 직접 만들었어요. 수원도시재단, 수원시 골목형상점가연합회, D2B 디자인페어에서 상도 받았어요.</p>
+            </div>
+          </div>
+          <div class="teams">
+          <article class="team team--award">
+            <span class="team__no">1조</span>
+            <h4>호매로를 찾아서</h4>
+            <p class="team__member">*** · *** · ***</p>
+            <p>칠보산 설화 속 황금 수탉으로 캐릭터 세계관을 만들고, 에코 플로깅(걸으며 쓰레기 줍기) 같은 참여형 콘텐츠와 굿즈 · 애니메이션을 제작했어요.</p>
+            <span class="team__award"><i aria-hidden="true">🏆</i><span>수원도시재단 표창장</span></span>
+          </article>
+          <article class="team team--award">
+            <span class="team__no">2조</span>
+            <h4>호매로, (ㅎㅎ)의 순간</h4>
+            <p class="team__member">*** · *** · *** · ***</p>
+            <p>호매로를 지역 특성과 야장 콘셉트로 넓혀 스탬프 투어, 굿즈, 수박게임, 홍보 영상을 만들었어요.</p>
+            <span class="team__award"><i aria-hidden="true">🏆</i><span>수원시 골목형상점가연합회 회장상</span></span>
+          </article>
+          <article class="team">
+            <span class="team__no">3조</span>
+            <h4>황금수탉의 밤, 금의야장</h4>
+            <p class="team__member">*** · *** · *** · ***</p>
+            <p>여유로운 선비 콘셉트로 지역 정보 앱 ‘향기로’와 키링 · 스탬프 · 엽서 굿즈를 만들고, 스탬프 랠리 축제 이벤트를 기획했어요.</p>
+            
+          </article>
+          <article class="team">
+            <span class="team__no">4조</span>
+            <h4>행운을 찾아라</h4>
+            <p class="team__member">*** · *** · *** · ***</p>
+            <p>칠보산 보물 설화를 보물찾기 상권 탐색 체험으로 바꿔, 호매실의 자연과 가게들을 잇는 콘텐츠를 기획했어요.</p>
+            
+          </article>
+          <article class="team team--award">
+            <span class="team__no">5조</span>
+            <h4>호매로와 향기, 로운, 호매로</h4>
+            <p class="team__member">*** · *** · ***</p>
+            <p>아기 병아리 호매 · 로운 · 향기로 세계관을 넓히고 전통 굿즈, 캐릭터 굿즈, 스포츠 용품, 웹사이트를 제작했어요.</p>
+            <span class="team__award"><i aria-hidden="true">🏆</i><span>수원도시재단 표창장</span></span><span class="team__award"><i aria-hidden="true">🏆</i><span>D2B 디자인페어 장려상</span></span>
+          </article>
+          <article class="team">
+            <span class="team__no">6조</span>
+            <h4>먹으로, 놀로, 마시로 - 요즘은 호매로!</h4>
+            <p class="team__member">*** · *** · *** · ***</p>
+            <p>MZ세대의 즐거움을 ‘먹 · 놀 · 마’(먹고 · 놀고 · 마시고) 세 가지 컬러로 표현한 야장(밤에 가게 앞 야외에서 즐기는 자리) 브랜드를 만들고 슬로건, 굿즈, 앱, 숏폼 콘텐츠를 제작했어요.</p>
+            
+          </article>
+          <article class="team">
+            <span class="team__no">7조</span>
+            <h4>사라진 호매로를 찾아라</h4>
+            <p class="team__member">안예솔</p>
+            <p>먹이를 찾던 황금 수탉이 사람에게 발견되는 칠보산 전설로 캐릭터와 세계관을 만들고, 호매로를 찾는 공원 걷기 투어를 기획했어요.</p>
+            
+          </article>
+          <a class="team team--more" href="https://default26.dothome.co.kr/capstone.html" target="_blank" rel="noopener">
+            <span class="team__more-icon">↗</span>
+            <h4>작품 이미지와<br>자세한 내용 보기</h4>
+            <p>2026 졸업전시 사이트 캡스톤 페이지로 이동해요.</p>
+          </a>
+          </div>
+          <p class="capstone__src">출처: 2026 졸업전시 ‘기본값 : DEFAULT’ 캡스톤 페이지</p>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container faq">
+        <div class="faq__grid">
+        <div class="section__head">
+          <span class="section__num">07</span>
+          <h2>자주 묻는 질문</h2>
+          <p class="section__desc">입학을 고민하는 친구들이 가장 많이 궁금해하는 것들이에요.</p>
+
+        </div>
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary><span class="faq__q">Q</span>4학년 학위과정도 있나요?</summary>
+            <p><span class="faq__a">A</span>4학년은 ‘4년제 학위과정’으로 운영돼요. UX/UI 프로젝트, 브랜드 패키지디자인, 융합디자인 프로젝트, 포트폴리오 프로젝트 등을 들어요. 자세한 진학 조건은 학과사무실에 문의해 주세요.</p>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">Q</span>디자인을 처음 배워도 따라갈 수 있나요?</summary>
+            <p><span class="faq__a">A</span>1학년은 아이디어발상, 컴퓨터그래픽, 디자인드로잉 같은 학과 공통 기초 과목부터 시작해요. 튜터링 프로그램과 스터디 그룹도 운영해요.</p>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">Q</span>해외에서 공부할 기회도 있나요?</summary>
+            <p><span class="faq__a">A</span>호주 Queensland University of Technology(QUT) 공동교육과정으로 복수 학위를 받을 수 있고, 해외전공탐방·어학연수·해외산업체 연수 프로그램도 있어요.</p>
+          </details>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 오시는 길 ===== -->
+    <section class="section section--yellow" id="contact">
+      <div class="container contact">
+        <div class="contact__text">
+          <span class="section__num">08</span>
+          <h2>오시는 길 · 문의</h2>
+          <dl>
+            <dt>주소</dt>
+            <dd>[16632] 경기도 수원시 권선구 온정로 72<br>미림관 506호</dd>
+            <dt>전화</dt>
+            <dd><a href="tel:031-290-8335">031-290-8335</a></dd>
+            <dt>팩스</dt>
+            <dd>031-290-8348</dd>
+            <dt>인스타그램</dt>
+            <dd><a href="https://www.instagram.com/swwu_vd/" target="_blank" rel="noopener">@swwu_vd</a></dd>
+          </dl>
+          <div class="contact__btns">
+            <a href="https://map.naver.com/p/search/수원여자대학교" target="_blank" rel="noopener" class="btn btn--dark">네이버 지도에서 보기</a>
+            <a href="https://www.vdd.co.kr/" target="_blank" rel="noopener" class="btn btn--line">학과 공식 홈페이지</a>
+            <a href="https://vdd.co.kr/movieclip" target="_blank" rel="noopener" class="btn btn--line">▶ 학과 영상 보기</a>
+          </div>
+        </div>
+        <div class="contact__mascot">
+          <div class="bubble bubble--left">궁금한 건 언제든<br>학과사무실로 연락해!</div>
+          <img src="images/sooni_shy.png" alt="수줍게 인사하는 수니와 앵구">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="images/swwu_logo.png" alt="수원여자대학교 SUWON WOMEN'S UNIVERSITY" class="footer__logo">
+    <p>© 수원여자대학교 시각디자인과 미디어디자인전공</p>
+    <p class="footer__note">「AI사용자경험디자인」 기말 과제 · 생성형 AI를 활용해 제작한 학과 소개 페이지<br>수니 캐릭터 · 이모티콘 © 수원여자대학교</p>
+  </footer>
+
+  <!-- 안내원 수니 (섹션마다 말풍선 + 맨 위로) -->
+  <div class="guide" id="guide">
+    <a href="#home" class="guide__btn" aria-label="맨 위로">
+      <img src="images/sooni_basic.png" alt="">
+      <span>TOP</span>
+    </a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

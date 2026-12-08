@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUWON WOMEN'S UNIVERSITY — MEDIA DESIGN | 수원여자대학교 미디어디자인전공</title>
+  <meta name="description" content="수원여자대학교 시각디자인과 미디어디자인전공 - 실무형 미디어 콘텐츠 디자인 전문가를 양성하는 +Value 교육의 중심" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts: Pretendard (Korean) + Space Grotesk & Syne (Display English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#101B3D',
+            'navy-light': '#182756',
+            'navy-dark': '#0A1128',
+            electric: '#385BFF',
+            mint: '#6DE3C5',
+            coral: '#FF7468',
+            soft: '#F5F6FA',
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Pretendard', 'sans-serif'],
+            syne: ['Syne', 'Space Grotesk', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --navy: #101B3D;
+      --electric: #385BFF;
+      --mint: #6DE3C5;
+      --coral: #FF7468;
+      --soft: #F5F6FA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: var(--navy);
+      color: var(--soft);
+      overflow-x: hidden;
+      word-break: keep-all;
+    }
+
+    /* Subtle Digital Noise Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Architectural Studio Grid */
+    .bg-studio-grid-dark {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    .bg-studio-grid-light {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(16, 27, 61, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 27, 61, 0.05) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-dark {
+      background: rgba(16, 27, 61, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card-dark {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 48px -12px rgba(5, 10, 25, 0.5);
+    }
+
+    .glass-card-light {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.65) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 27, 61, 0.08);
+      box-shadow: 0 24px 48px -12px rgba(16, 27, 61, 0.08);
+    }
+
+    /* Keyframe Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(3deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(14px) rotate(-4deg); }
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverseSlow {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes waveDash {
+      to { stroke-dashoffset: -120; }
+    }
+
+    @keyframes scanLine {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(190px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 8.5s ease-in-out infinite;
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 28s linear infinite;
+      transform-origin: center;
+    }
+
+    .animate-spin-reverse {
+      animation: spinReverseSlow 22s linear infinite;
+      transform-origin: center;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .animate-wave-dash {
+      stroke-dasharray: 12 8;
+      animation: waveDash 4s linear infinite;
+    }
+
+    .animate-scan {
+      animation: scanLine 5s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Interactive 3D Tilt Stage */
+    .tilt-stage {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Outline Display Text */
+    .text-stroke-light {
+      -webkit-text-stroke: 1.5px rgba(245, 246, 250, 0.32);
+      color: transparent;
+    }
+
+    .text-stroke-navy {
+      -webkit-text-stroke: 1.5px rgba(16, 27, 61, 0.24);
+      color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A1128;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #385BFF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6DE3C5;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint selection:text-navy">
+
+  <!-- Subtle Film/Digital Grain -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       NAVIGATION BAR (Glassmorphic Sticky Header)
+  ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-8 pt-4">
+    <nav class="max-w-7xl mx-auto glass-dark rounded-2xl px-5 sm:px-7 py-3.5 flex items-center justify-between shadow-2xl">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric via-mint to-coral p-[1.5px] transition-transform duration-300 group-hover:rotate-12">
+          <div class="w-full h-full bg-navy rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="4" fill="#6DE3C5" />
+              <path d="M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12" stroke="#385BFF" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12" stroke="#FF7468" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 4" />
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-[10px] tracking-[0.22em] text-mint font-semibold uppercase leading-tight">SUWON WOMEN'S UNIV.</span>
+          <span class="font-syne text-sm sm:text-base font-extrabold tracking-tight text-soft leading-tight">MEDIA DESIGN</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#about" class="nav-link font-display text-xs tracking-[0.16em] font-semibold text-soft/75 hover:text-mint transition-colors">ABOUT</a>
+        <a href="#vision" class="nav-link font-display text-xs tracking-[0.16em] font-semibold text-soft/75 hover:text-mint transition-colors">VISION 01—04</a>
+        <a href="#education" class="nav-link font-display text-xs tracking-[0.16em] font-semibold text-soft/75 hover:text-mint transition-colors">EDUCATION</a>
+        <a href="#advantage" class="nav-link font-display text-xs tracking-[0.16em] font-semibold text-soft/75 hover:text-mint transition-colors">ADVANTAGE</a>
+      </div>
+
+      <!-- Right Action & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://naver.me/GxrHaki1" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-electric hover:bg-mint text-soft hover:text-navy font-semibold text-xs tracking-wide transition-all duration-300 shadow-lg shadow-electric/30">
+          <span>학과 공식 홈페이지</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="메뉴 열기" class="lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-soft transition-colors">
+          <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M10 17h10" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-dark rounded-2xl p-6 shadow-2xl border border-white/15">
+      <div class="flex flex-col gap-4">
+        <a href="#about" class="mobile-nav-link font-display text-sm tracking-[0.15em] font-bold text-soft hover:text-mint py-2 border-b border-white/10">01. ABOUT MEDIA DESIGN</a>
+        <a href="#vision" class="mobile-nav-link font-display text-sm tracking-[0.15em] font-bold text-soft hover:text-mint py-2 border-b border-white/10">02. VISION (BRAND / CHARACTER / UI·UX / VIDEO)</a>
+        <a href="#education" class="mobile-nav-link font-display text-sm tracking-[0.15em] font-bold text-soft hover:text-mint py-2 border-b border-white/10">03. DESIGN YOUR FUTURE</a>
+        <a href="#advantage" class="mobile-nav-link font-display text-sm tracking-[0.15em] font-bold text-soft hover:text-mint py-2 border-b border-white/10">04. WHY MEDIA DESIGN?</a>
+        <a href="https://naver.me/GxrHaki1" target="_blank" rel="noopener noreferrer"
+           class="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-electric text-soft font-bold text-sm">
+          <span>수원여자대학교 공식 페이지 바로가기</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECTION 01. MAIN / HERO
+  ========================================================= -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 px-4 sm:px-8 bg-navy bg-studio-grid-dark overflow-hidden">
+    <!-- Ambient Lighting Blobs -->
+    <div class="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-electric/30 blur-[130px] pointer-events-none animate-pulse-glow"></div>
+    <div class="absolute top-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-mint/20 blur-[120px] pointer-events-none animate-pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-10 left-1/4 w-[360px] h-[360px] rounded-full bg-coral/20 blur-[120px] pointer-events-none animate-pulse-glow" style="animation-delay: 4s;"></div>
+
+    <!-- Main Hero Grid -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center py-6">
+      
+      <!-- Left: Bold Editorial Typography -->
+      <div class="lg:col-span-7 flex flex-col items-start">
+        <!-- Studio Pill Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-mint animate-ping"></span>
+          <span class="font-display text-xs tracking-[0.22em] text-mint font-semibold uppercase">DEPARTMENT OF VISUAL DESIGN</span>
+        </div>
+
+        <!-- Main Display Title -->
+        <h1 class="font-syne font-extrabold tracking-tight leading-[0.98] mb-7">
+          <span class="block text-xl sm:text-2xl md:text-3xl font-display font-bold tracking-[0.12em] text-soft/80 mb-3">
+            SUWON WOMEN'S UNIVERSITY
+          </span>
+          <span class="block text-5xl sm:text-7xl xl:text-[88px] text-soft">
+            MEDIA
+          </span>
+          <span class="block text-5xl sm:text-7xl xl:text-[88px] bg-gradient-to-r from-electric via-mint to-coral bg-clip-text text-transparent">
+            DESIGN
+          </span>
+        </h1>
+
+        <!-- Main Korean Copy -->
+        <p class="text-xl sm:text-2xl md:text-[26px] font-bold text-soft leading-snug mb-4 max-w-2xl">
+          실무형 미디어 콘텐츠 디자인 전문가를 양성하는 <span class="text-mint underline decoration-electric decoration-2 underline-offset-4">+Value</span> 교육의 중심
+        </p>
+
+        <!-- Sub Copy -->
+        <p class="text-sm sm:text-base text-soft/75 leading-relaxed max-w-xl mb-9">
+          새로운 미디어 환경 속에서 창의적인 아이디어를 시각화하고, 다양한 디지털 콘텐츠를 통해 미래의 디자인을 만들어 갑니다.
+        </p>
+
+        <!-- Interactive CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#vision" class="group inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-electric hover:bg-mint text-soft hover:text-navy font-bold text-sm sm:text-base transition-all duration-300 shadow-xl shadow-electric/30">
+            <span>4대 전공 비전 탐색하기</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#about" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-soft font-semibold text-sm sm:text-base transition-all duration-300">
+            <span>전공 소개 보기</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Abstract 3D Kinetic Motion Sculpture (Pure SVG + CSS 3D) -->
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <div class="tilt-stage relative w-full max-w-[460px] aspect-square flex items-center justify-center" data-tilt>
+          <!-- Glassmorphic Floating Frame -->
+          <div class="absolute inset-4 rounded-[36px] glass-card-dark rotate-3 transition-transform duration-500"></div>
+          
+          <!-- Procedural 3D Abstract Motion Artwork -->
+          <svg viewBox="0 0 500 500" class="relative z-10 w-full h-full drop-shadow-[0_25px_45px_rgba(0,0,0,0.55)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="heroSphereBlue" cx="32%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#8FA6FF" />
+                <stop offset="45%" stop-color="#385BFF" />
+                <stop offset="100%" stop-color="#0B1433" />
+              </radialGradient>
+              <radialGradient id="heroSphereMint" cx="30%" cy="25%" r="72%">
+                <stop offset="0%" stop-color="#D4FFF3" />
+                <stop offset="50%" stop-color="#6DE3C5" />
+                <stop offset="100%" stop-color="#17544B" />
+              </radialGradient>
+              <radialGradient id="heroSphereCoral" cx="30%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="#FFC7C2" />
+                <stop offset="50%" stop-color="#FF7468" />
+                <stop offset="100%" stop-color="#5C1814" />
+              </radialGradient>
+              <linearGradient id="glassPrism" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38" />
+                <stop offset="50%" stop-color="#6DE3C5" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#385BFF" stop-opacity="0.28" />
+              </linearGradient>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6DE3C5" />
+                <stop offset="50%" stop-color="#385BFF" />
+                <stop offset="100%" stop-color="#FF7468" />
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Kinetic Orbital Ring -->
+            <g class="animate-spin-slow">
+              <circle cx="250" cy="250" r="195" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="14 10" opacity="0.7" />
+              <circle cx="250" cy="55" r="7" fill="#6DE3C5" />
+              <circle cx="250" cy="445" r="7" fill="#FF7468" />
+            </g>
+
+            <!-- Counter-Rotating Geometric Square Frame -->
+            <g class="animate-spin-reverse">
+              <rect x="115" y="115" width="270" height="270" rx="44" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5" />
+            </g>
+
+            <!-- 3D Metallic Primary Core Sphere -->
+            <circle cx="250" cy="245" r="102" fill="url(#heroSphereBlue)" />
+
+            <!-- Elliptical Orbit Ribbon -->
+            <ellipse cx="250" cy="250" rx="185" ry="64" transform="rotate(-24 250 250)" stroke="url(#ringGrad)" stroke-width="5" />
+            <ellipse cx="250" cy="250" rx="185" ry="64" transform="rotate(32 250 250)" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 8" />
+
+            <!-- Translucent Glassmorphic Isometric Prism -->
+            <g class="animate-float-slow">
+              <polygon points="250,95 365,165 365,295 250,365 135,295 135,165" fill="url(#glassPrism)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" />
+              <line x1="250" y1="95" x2="250" y2="230" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" />
+              <line x1="365" y1="165" x2="250" y2="230" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" />
+              <line x1="135" y1="165" x2="250" y2="230" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" />
+            </g>
+
+            <!-- Floating 3D Mint & Coral Satellites -->
+            <g class="animate-float-reverse">
+              <circle cx="356" cy="146" r="34" fill="url(#heroSphereMint)" />
+              <circle cx="144" cy="340" r="28" fill="url(#heroSphereCoral)" />
+            </g>
+
+            <!-- HUD Technical Crosshairs & Micro Labels -->
+            <g opacity="0.75" fill="#F5F6FA" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" letter-spacing="2">
+              <text x="56" y="76">DIGITAL // 01</text>
+              <text x="348" y="438">+VALUE EDU</text>
+              <path d="M56 84H110" stroke="#6DE3C5" stroke-width="2" />
+              <path d="M390 426H444" stroke="#FF7468" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Prompt & Keyword Marquee -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full pt-4">
+      <div class="flex items-center justify-between border-t border-white/10 pt-5">
+        <a href="#about" class="inline-flex items-center gap-3 text-xs font-display tracking-[0.2em] text-soft/70 hover:text-mint transition-colors group">
+          <span class="w-7 h-11 rounded-full border border-white/25 flex items-start justify-center p-1.5">
+            <span class="w-1.5 h-2.5 rounded-full bg-mint animate-bounce"></span>
+          </span>
+          <span>SCROLL TO EXPLORE</span>
+        </a>
+        <div class="hidden sm:flex items-center gap-3 text-xs font-display tracking-[0.18em] text-soft/50">
+          <span>DIGITAL</span>
+          <span class="text-mint">/</span>
+          <span>CREATIVE</span>
+          <span class="text-electric">/</span>
+          <span>MEDIA</span>
+          <span class="text-coral">/</span>
+          <span>MOTION</span>
+          <span class="text-mint">/</span>
+          <span>FUTURE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Marquee Divider -->
+  <div class="bg-electric py-3.5 overflow-hidden border-y border-white/15 select-none">
+    <div class="animate-marquee flex items-center gap-10 font-syne font-extrabold text-sm sm:text-base tracking-[0.24em] text-soft uppercase">
+      <span>DIGITAL</span><span class="text-mint">✦</span>
+      <span>CREATIVE</span><span class="text-coral">✦</span>
+      <span>MEDIA</span><span class="text-mint">✦</span>
+      <span>MOTION</span><span class="text-coral">✦</span>
+      <span>FUTURE</span><span class="text-mint">✦</span>
+      <span>SUWON WOMEN'S UNIVERSITY</span><span class="text-coral">✦</span>
+      <span>DIGITAL</span><span class="text-mint">✦</span>
+      <span>CREATIVE</span><span class="text-coral">✦</span>
+      <span>MEDIA</span><span class="text-mint">✦</span>
+      <span>MOTION</span><span class="text-coral">✦</span>
+      <span>FUTURE</span><span class="text-mint">✦</span>
+      <span>SUWON WOMEN'S UNIVERSITY</span><span class="text-coral">✦</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 02. ABOUT / 전공 소개
+  ========================================================= -->
+  <section id="about" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-soft text-navy bg-studio-grid-light overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Top Asymmetric Editorial Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+        <div class="lg:col-span-5 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy/5 border border-navy/10 mb-5">
+            <span class="w-2 h-2 rounded-full bg-electric"></span>
+            <span class="font-display text-xs font-bold tracking-[0.2em] text-electric uppercase">SECTION 02 // IDENTITY</span>
+          </div>
+          <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy leading-[1.05]">
+            ABOUT<br />
+            <span class="text-electric">MEDIA</span><br />
+            DESIGN
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 reveal reveal-delay-1 flex flex-col gap-6">
+          <p class="text-xl sm:text-2xl font-bold text-navy leading-relaxed">
+            수원여자대학교 시각디자인과 미디어디자인전공은 미디어 환경 변화에 따른 디자인 산업에 대응하는 미래지향적인 교육과정을 운영합니다.
+          </p>
+          <p class="text-base sm:text-lg text-navy/80 leading-relaxed">
+            웹·모바일 디자인, 영상 콘텐츠 디자인, 미디어 융합 브랜딩 등 다양한 분야를 학습하며, 현장에서 유용하게 적용할 수 있는 융합미디어 콘텐츠 디자인 역량을 기릅니다.
+          </p>
+          <div class="p-6 rounded-2xl bg-navy text-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+            <p class="text-base sm:text-lg font-semibold text-mint">
+              창의산업(Creative Industry)에 도전하는 차세대 글로벌 디자인 리더를 양성합니다.
+            </p>
+            <span class="font-display text-xs tracking-[0.2em] text-soft/60 uppercase shrink-0">CREATIVE LEADER</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Major Tracks Visual Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Track 01: BRAND DESIGN -->
+        <a href="#vision-01" class="reveal group glass-card-light rounded-3xl p-7 flex flex-col justify-between min-h-[270px] hover:-translate-y-2 hover:bg-navy hover:text-soft transition-all duration-300">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-xs font-bold tracking-[0.2em] text-electric group-hover:text-mint">TRACK 01</span>
+            <div class="w-14 h-14 rounded-2xl bg-electric/10 group-hover:bg-white/10 flex items-center justify-center transition-colors">
+              <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                <polygon points="20,5 34,13 34,27 20,35 6,27 6,13" stroke="#385BFF" stroke-width="2.2" fill="#385BFF" fill-opacity="0.15" />
+                <path d="M20 5V20M34 13L20 20M6 13L20 20" stroke="#6DE3C5" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-syne text-xl font-extrabold tracking-tight mb-2">BRAND DESIGN</h3>
+            <p class="text-sm opacity-75">브랜드 정체성 구축 및 통합 패키지·매체 브랜딩</p>
+          </div>
+        </a>
+
+        <!-- Track 02: CHARACTER DESIGN -->
+        <a href="#vision-02" class="reveal reveal-delay-1 group glass-card-light rounded-3xl p-7 flex flex-col justify-between min-h-[270px] hover:-translate-y-2 hover:bg-navy hover:text-soft transition-all duration-300">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-xs font-bold tracking-[0.2em] text-coral group-hover:text-coral">TRACK 02</span>
+            <div class="w-14 h-14 rounded-2xl bg-coral/10 group-hover:bg-white/10 flex items-center justify-center transition-colors">
+              <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="17" r="9" fill="#FF7468" fill-opacity="0.25" stroke="#FF7468" stroke-width="2.2" />
+                <ellipse cx="20" cy="29" rx="12" ry="5" stroke="#385BFF" stroke-width="2.2" />
+                <circle cx="17" cy="16" r="1.5" fill="#FF7468" />
+                <circle cx="23" cy="16" r="1.5" fill="#FF7468" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-syne text-xl font-extrabold tracking-tight mb-2">CHARACTER DESIGN</h3>
+            <p class="text-sm opacity-75">메타버스·문화산업을 위한 3D 캐릭터 및 일러스트레이션</p>
+          </div>
+        </a>
+
+        <!-- Track 03: UI/UX DESIGN -->
+        <a href="#vision-03" class="reveal reveal-delay-2 group glass-card-light rounded-3xl p-7 flex flex-col justify-between min-h-[270px] hover:-translate-y-2 hover:bg-navy hover:text-soft transition-all duration-300">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-xs font-bold tracking-[0.2em] text-electric group-hover:text-mint">TRACK 03</span>
+            <div class="w-14 h-14 rounded-2xl bg-mint/20 group-hover:bg-white/10 flex items-center justify-center transition-colors">
+              <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                <rect x="6" y="8" width="22" height="16" rx="4" stroke="#385BFF" stroke-width="2.2" fill="#6DE3C5" fill-opacity="0.25" />
+                <rect x="14" y="16" width="20" height="16" rx="4" stroke="#101B3D" class="group-hover:stroke-mint" stroke-width="2.2" />
+                <circle cx="24" cy="24" r="2.5" fill="#FF7468" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-syne text-xl font-extrabold tracking-tight mb-2">UI/UX DESIGN</h3>
+            <p class="text-sm opacity-75">사용자 경험 중심의 웹·모바일·스마트 콘텐츠 설계</p>
+          </div>
+        </a>
+
+        <!-- Track 04: VIDEO / MOTION GRAPHIC -->
+        <a href="#vision-04" class="reveal reveal-delay-3 group glass-card-light rounded-3xl p-7 flex flex-col justify-between min-h-[270px] hover:-translate-y-2 hover:bg-navy hover:text-soft transition-all duration-300">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-xs font-bold tracking-[0.2em] text-coral group-hover:text-mint">TRACK 04</span>
+            <div class="w-14 h-14 rounded-2xl bg-electric/10 group-hover:bg-white/10 flex items-center justify-center transition-colors">
+              <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                <path d="M5 22C10 12 15 32 20 20C25 8 30 28 35 18" stroke="#FF7468" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="17,14 27,20 17,26" fill="#385BFF" fill-opacity="0.3" stroke="#385BFF" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-syne text-xl font-extrabold tracking-tight mb-2">VIDEO / MOTION GRAPHIC</h3>
+            <p class="text-sm opacity-75">움직임과 서사를 담은 차세대 영상 및 모션 그래픽스</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 03. VISION / 전공의 4가지 비전 (4 Independent Artworks)
+  ========================================================= -->
+  <div id="vision">
+
+    <!-- -------------------------------------------------------
+         VISION 01 — BRAND DESIGN (Deep Navy + Electric Blue + Mint)
+    ------------------------------------------------------- -->
+    <section id="vision-01" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-navy text-soft border-t border-white/10 overflow-hidden">
+      <!-- Ambient Radial Glow -->
+      <div class="absolute top-1/4 right-0 w-[500px] h-[500px] bg-electric/25 rounded-full blur-[140px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3.5 py-1 rounded-full bg-electric text-soft font-display text-xs font-bold tracking-[0.2em]">VISION 01</span>
+            <span class="font-display text-xs tracking-[0.22em] text-mint font-semibold">UNTACT / BRANDING</span>
+          </div>
+
+          <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+            BRAND <span class="text-stroke-light">DESIGN</span>
+          </h2>
+
+          <p class="text-2xl sm:text-3xl font-bold text-mint leading-snug mb-5">
+            언택트 시대의 라이프스타일을 선도하는 디자인
+          </p>
+
+          <p class="text-base sm:text-lg text-soft/80 leading-relaxed mb-8">
+            브랜드의 정체성을 시각적으로 표현하고 다양한 매체와 패키지를 통해 브랜드 가치를 전달하는 디자인을 학습합니다.
+          </p>
+
+          <!-- Curriculum Tag Box -->
+          <div class="glass-card-dark rounded-2xl p-6">
+            <div class="font-display text-xs tracking-[0.2em] text-mint font-bold uppercase mb-3">RELATED CURRICULUM // 관련 교과목</div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-electric/25 border border-electric/50 text-sm font-semibold text-soft">브랜드디자인</span>
+              <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-semibold text-soft">컴퓨터그래픽</span>
+              <span class="px-4 py-2 rounded-xl bg-mint/15 border border-mint/40 text-sm font-semibold text-mint">브랜드 패키지 관련 교과목</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: 3D Isometric Brand Packaging & Geometric Architecture -->
+        <div class="lg:col-span-6 reveal reveal-delay-1 flex justify-center">
+          <div class="tilt-stage w-full max-w-[520px] aspect-[4/3] glass-card-dark rounded-[32px] p-6 relative overflow-hidden flex items-center justify-center" data-tilt>
+            <svg viewBox="0 0 520 390" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pkgTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6DE3C5" />
+                  <stop offset="100%" stop-color="#385BFF" />
+                </linearGradient>
+                <linearGradient id="pkgLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#385BFF" />
+                  <stop offset="100%" stop-color="#142254" />
+                </linearGradient>
+                <linearGradient id="pkgRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1E337A" />
+                  <stop offset="100%" stop-color="#0B132E" />
+                </linearGradient>
+                <linearGradient id="glassCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05" />
+                </linearGradient>
+              </defs>
+
+              <!-- Architectural Brand Grid -->
+              <g stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1">
+                <line x1="40" y1="60" x2="480" y2="60" />
+                <line x1="40" y1="195" x2="480" y2="195" />
+                <line x1="40" y1="330" x2="480" y2="330" />
+                <line x1="130" y1="20" x2="130" y2="370" />
+                <line x1="260" y1="20" x2="260" y2="370" />
+                <line x1="390" y1="20" x2="390" y2="370" />
+              </g>
+
+              <!-- Floating Circular Brand Seal -->
+              <g class="animate-spin-slow" style="transform-origin: 390px 105px;">
+                <circle cx="390" cy="105" r="52" stroke="#6DE3C5" stroke-width="1.5" stroke-dasharray="5 5" />
+                <circle cx="390" cy="105" r="36" stroke="#FF7468" stroke-width="1.5" />
+              </g>
+
+              <!-- Primary Isometric 3D Package Box -->
+              <g class="animate-float-slow">
+                <!-- Top Face -->
+                <polygon points="240,85 350,145 240,205 130,145" fill="url(#pkgTop)" />
+                <!-- Left Face -->
+                <polygon points="130,145 240,205 240,325 130,265" fill="url(#pkgLeft)" />
+                <!-- Right Face -->
+                <polygon points="350,145 240,205 240,325 350,265" fill="url(#pkgRight)" />
+                <!-- Highlight Edges -->
+                <polyline points="130,145 240,205 350,145" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" />
+                <line x1="240" y1="205" x2="240" y2="325" stroke="#6DE3C5" stroke-width="2" />
+                <!-- Brand Ribbon Wrap -->
+                <polygon points="185,115 295,175 275,186 165,126" fill="#FF7468" fill-opacity="0.9" />
+              </g>
+
+              <!-- Translucent Floating Identity Card -->
+              <g class="animate-float-reverse">
+                <rect x="65" y="210" width="145" height="92" rx="16" fill="url(#glassCardGrad)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" />
+                <circle cx="95" cy="240" r="10" fill="#6DE3C5" />
+                <rect x="115" y="234" width="72" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.8" />
+                <rect x="115" y="246" width="48" height="5" rx="2.5" fill="#6DE3C5" fill-opacity="0.7" />
+                <rect x="85" y="268" width="105" height="16" rx="8" fill="#385BFF" fill-opacity="0.5" />
+              </g>
+
+              <!-- Color Swatch Chips -->
+              <g transform="translate(365, 225)">
+                <rect x="0" y="0" width="84" height="24" rx="12" fill="#385BFF" />
+                <rect x="0" y="32" width="84" height="24" rx="12" fill="#6DE3C5" />
+                <rect x="0" y="64" width="84" height="24" rx="12" fill="#FF7468" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VISION 02 — CHARACTER DESIGN (Soft White Editorial + Coral & Electric 3D Sculpture)
+    ------------------------------------------------------- -->
+    <section id="vision-02" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-soft text-navy bg-studio-grid-light overflow-hidden">
+      <div class="absolute bottom-0 left-0 w-[480px] h-[480px] bg-coral/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Visual (Alternating Layout on Desktop) -->
+        <div class="lg:col-span-6 order-2 lg:order-1 reveal flex justify-center">
+          <div class="tilt-stage w-full max-w-[520px] aspect-[4/3] glass-card-light rounded-[32px] p-6 relative overflow-hidden flex items-center justify-center" data-tilt>
+            <svg viewBox="0 0 520 390" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="charHead" cx="32%" cy="28%" r="70%">
+                  <stop offset="0%" stop-color="#FFD4CF" />
+                  <stop offset="48%" stop-color="#FF7468" />
+                  <stop offset="100%" stop-color="#8C231B" />
+                </radialGradient>
+                <radialGradient id="charBody" cx="30%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="#9EB2FF" />
+                  <stop offset="50%" stop-color="#385BFF" />
+                  <stop offset="100%" stop-color="#101B3D" />
+                </radialGradient>
+                <radialGradient id="charEar" cx="30%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="#D8FFF4" />
+                  <stop offset="55%" stop-color="#6DE3C5" />
+                  <stop offset="100%" stop-color="#1D6E5B" />
+                </radialGradient>
+              </defs>
+
+              <!-- 3D Perspective Floor Grid -->
+              <ellipse cx="260" cy="336" rx="165" ry="26" fill="#101B3D" fill-opacity="0.08" />
+              <ellipse cx="260" cy="336" rx="120" ry="16" stroke="#385BFF" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6" />
+
+              <!-- Abstract 3D Sculptural Character Totem -->
+              <g class="animate-float-slow">
+                <!-- Floating 3D Geometric Ears / Antennas -->
+                <circle cx="182" cy="96" r="28" fill="url(#charEar)" />
+                <circle cx="338" cy="96" r="28" fill="url(#charEar)" />
+
+                <!-- Sculptural Head Sphere -->
+                <circle cx="260" cy="148" r="72" fill="url(#charHead)" />
+
+                <!-- Futuristic Visor Glass -->
+                <rect x="204" y="130" width="112" height="36" rx="18" fill="#101B3D" fill-opacity="0.88" stroke="#6DE3C5" stroke-width="2" />
+                <!-- Digital Visor Eyes -->
+                <circle cx="236" cy="148" r="7" fill="#6DE3C5" />
+                <circle cx="284" cy="148" r="7" fill="#6DE3C5" />
+                <path d="M252 152Q260 158 268 152" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Torso Capsule -->
+                <rect x="206" y="226" width="108" height="86" rx="44" fill="url(#charBody)" />
+                <!-- Chest Core Emblem -->
+                <polygon points="260,248 276,268 260,288 244,268" fill="#6DE3C5" />
+
+                <!-- Floating Orbiting Hands -->
+                <circle cx="164" cy="256" r="22" fill="url(#charHead)" />
+                <circle cx="356" cy="256" r="22" fill="url(#charHead)" />
+              </g>
+
+              <!-- Metaverse Orbital Ring & Wireframe Polygons -->
+              <ellipse cx="260" cy="215" rx="175" ry="44" transform="rotate(-12 260 215)" stroke="#385BFF" stroke-width="2.2" stroke-dasharray="10 6" />
+              <g class="animate-float-reverse">
+                <polygon points="95,140 115,125 125,148 105,162" stroke="#FF7468" stroke-width="2" fill="#FF7468" fill-opacity="0.15" />
+                <polygon points="415,175 438,165 442,190 420,198" stroke="#385BFF" stroke-width="2" fill="#385BFF" fill-opacity="0.15" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="lg:col-span-6 order-1 lg:order-2 reveal reveal-delay-1">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3.5 py-1 rounded-full bg-coral text-soft font-display text-xs font-bold tracking-[0.2em]">VISION 02</span>
+            <span class="font-display text-xs tracking-[0.22em] text-electric font-bold">METAVERSE / CHARACTER / 3D</span>
+          </div>
+
+          <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy mb-6">
+            CHARACTER <span class="text-stroke-navy">DESIGN</span>
+          </h2>
+
+          <p class="text-2xl sm:text-3xl font-bold text-coral leading-snug mb-5">
+            문화산업, 메타버스 시대의 살아 움직이는 캐릭터
+          </p>
+
+          <p class="text-base sm:text-lg text-navy/80 leading-relaxed mb-8">
+            캐릭터의 기획과 디자인부터 3D 그래픽, 일러스트레이션까지 다양한 콘텐츠를 제작하는 역량을 기릅니다.
+          </p>
+
+          <!-- Curriculum Tag Box -->
+          <div class="glass-card-light rounded-2xl p-6">
+            <div class="font-display text-xs tracking-[0.2em] text-electric font-bold uppercase mb-3">RELATED CURRICULUM // 관련 교과목</div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-coral/15 border border-coral/35 text-sm font-bold text-navy">캐릭터디자인</span>
+              <span class="px-4 py-2 rounded-xl bg-navy/5 border border-navy/15 text-sm font-bold text-navy">컴퓨터일러스트</span>
+              <span class="px-4 py-2 rounded-xl bg-navy/5 border border-navy/15 text-sm font-bold text-navy">일러스트레이션</span>
+              <span class="px-4 py-2 rounded-xl bg-electric/15 border border-electric/35 text-sm font-bold text-electric">3D 그래픽스</span>
+              <span class="px-4 py-2 rounded-xl bg-navy/5 border border-navy/15 text-sm font-bold text-navy">엔터테인먼트디자인</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VISION 03 — UI/UX DESIGN (Electric Blue & Deep Navy + Mint Glass UI)
+    ------------------------------------------------------- -->
+    <section id="vision-03" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-gradient-to-br from-navy via-[#15286B] to-navy text-soft overflow-hidden">
+      <div class="absolute top-10 left-1/3 w-[520px] h-[520px] bg-electric/30 rounded-full blur-[140px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3.5 py-1 rounded-full bg-mint text-navy font-display text-xs font-extrabold tracking-[0.2em]">VISION 03</span>
+            <span class="font-display text-xs tracking-[0.22em] text-mint font-semibold">SMART MEDIA / UX / UI</span>
+          </div>
+
+          <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+            UI/UX <span class="text-stroke-light">DESIGN</span>
+          </h2>
+
+          <p class="text-2xl sm:text-3xl font-bold text-mint leading-snug mb-5">
+            4차 산업혁명의 꽃, 메타버스를 준비하는 디자인
+          </p>
+
+          <p class="text-base sm:text-lg text-soft/85 leading-relaxed mb-8">
+            사용자 중심의 사고를 바탕으로 웹과 모바일 환경에서 편리하고 직관적인 디지털 경험을 설계합니다.
+          </p>
+
+          <!-- Curriculum Tag Box -->
+          <div class="glass-card-dark rounded-2xl p-6">
+            <div class="font-display text-xs tracking-[0.2em] text-mint font-bold uppercase mb-3">RELATED CURRICULUM // 관련 교과목</div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-mint/20 border border-mint/45 text-sm font-semibold text-mint">웹·모바일디자인</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-semibold text-soft">서비스디자인</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-semibold text-soft">사용자경험디자인</span>
+              <span class="px-4 py-2 rounded-xl bg-electric/30 border border-electric/60 text-sm font-semibold text-soft">스마트콘텐츠디자인</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-semibold text-soft">UX·UI 프로젝트</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Layered Glassmorphic Interface Architecture & Interactive Touchpoints -->
+        <div class="lg:col-span-6 reveal reveal-delay-1 flex justify-center">
+          <div class="tilt-stage w-full max-w-[520px] aspect-[4/3] glass-card-dark rounded-[32px] p-6 relative overflow-hidden flex items-center justify-center" data-tilt>
+            <svg viewBox="0 0 520 390" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="uiCardBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#385BFF" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#101B3D" stop-opacity="0.85" />
+                </linearGradient>
+                <linearGradient id="uiCardFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="#6DE3C5" stop-opacity="0.12" />
+                </linearGradient>
+              </defs>
+
+              <!-- Background Wireframe Grid -->
+              <rect x="45" y="42" width="260" height="190" rx="22" fill="url(#uiCardBack)" stroke="#6DE3C5" stroke-opacity="0.4" stroke-width="1.5" />
+              <circle cx="72" cy="66" r="5" fill="#FF7468" />
+              <circle cx="88" cy="66" r="5" fill="#6DE3C5" />
+              <circle cx="104" cy="66" r="5" fill="#385BFF" />
+              <rect x="70" y="92" width="120" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.75" />
+              <rect x="70" y="114" width="190" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.3" />
+              <rect x="70" y="138" width="90" height="64" rx="12" fill="#385BFF" fill-opacity="0.5" stroke="#6DE3C5" stroke-opacity="0.5" />
+              <rect x="172" y="138" width="98" height="64" rx="12" fill="#6DE3C5" fill-opacity="0.2" />
+
+              <!-- Foreground Floating Mobile/Spatial Glass Interface -->
+              <g class="animate-float-slow">
+                <rect x="220" y="95" width="245" height="245" rx="28" fill="url(#uiCardFront)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.8" />
+                <!-- Data Ring Widget -->
+                <circle cx="290" cy="168" r="34" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="8" />
+                <path d="M290 134A34 34 0 1 1 258 180" stroke="#6DE3C5" stroke-width="8" stroke-linecap="round" />
+                <!-- Interactive Sliders -->
+                <rect x="345" y="144" width="92" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.3" />
+                <rect x="345" y="144" width="64" height="10" rx="5" fill="#6DE3C5" />
+                <circle cx="409" cy="149" r="8" fill="#FFFFFF" />
+
+                <rect x="345" y="174" width="92" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.3" />
+                <rect x="345" y="174" width="46" height="10" rx="5" fill="#FF7468" />
+                <circle cx="391" cy="179" r="8" fill="#FFFFFF" />
+
+                <!-- Interactive Action Cards -->
+                <rect x="248" y="232" width="190" height="36" rx="12" fill="#385BFF" />
+                <text x="295" y="255" fill="#F5F6FA" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">UX PROTOTYPE</text>
+
+                <rect x="248" y="280" width="90" height="32" rx="10" fill="#6DE3C5" fill-opacity="0.25" stroke="#6DE3C5" />
+                <rect x="348" y="280" width="90" height="32" rx="10" fill="#FF7468" fill-opacity="0.25" stroke="#FF7468" />
+              </g>
+
+              <!-- Floating UX Vector Cursor Node -->
+              <g class="animate-float-reverse">
+                <polygon points="168,265 182,306 192,291 210,287" fill="#6DE3C5" stroke="#101B3D" stroke-width="2" />
+                <rect x="115" y="308" width="94" height="28" rx="14" fill="#FF7468" />
+                <text x="131" y="326" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">USER FLOW</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VISION 04 — VIDEO / MOTION GRAPHIC (Deep Navy + Coral & Mint Wave Sculpture)
+    ------------------------------------------------------- -->
+    <section id="vision-04" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-navy-dark text-soft border-t border-white/10 overflow-hidden">
+      <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-coral/20 rounded-full blur-[140px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Visual -->
+        <div class="lg:col-span-6 order-2 lg:order-1 reveal flex justify-center">
+          <div class="tilt-stage w-full max-w-[520px] aspect-[4/3] glass-card-dark rounded-[32px] p-6 relative overflow-hidden flex items-center justify-center" data-tilt>
+            <svg viewBox="0 0 520 390" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FF7468" />
+                  <stop offset="50%" stop-color="#385BFF" />
+                  <stop offset="100%" stop-color="#6DE3C5" />
+                </linearGradient>
+                <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6DE3C5" />
+                  <stop offset="100%" stop-color="#385BFF" />
+                </linearGradient>
+              </defs>
+
+              <!-- Viewport Frame -->
+              <rect x="36" y="36" width="448" height="230" rx="22" fill="#101B3D" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+
+              <!-- Parametric Motion Sine Waves -->
+              <path d="M50 155 C 120 65, 190 245, 260 155 C 330 65, 400 245, 470 155" stroke="url(#waveGrad1)" stroke-width="6" stroke-linecap="round" />
+              <path d="M50 155 C 120 235, 190 75, 260 155 C 330 235, 400 75, 470 155" stroke="url(#waveGrad2)" stroke-width="3" stroke-linecap="round" class="animate-wave-dash" />
+              <path d="M50 155 C 135 110, 185 200, 260 155 C 335 110, 385 200, 470 155" stroke="#FF7468" stroke-opacity="0.55" stroke-width="2" />
+
+              <!-- Center Glassmorphic Play Disc -->
+              <g class="animate-float-slow">
+                <circle cx="260" cy="152" r="44" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.8" />
+                <polygon points="250,134 280,152 250,170" fill="#6DE3C5" />
+              </g>
+
+              <!-- Motion Keyframe Timeline Tracks -->
+              <g transform="translate(36, 286)">
+                <rect x="0" y="0" width="448" height="68" rx="16" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12" />
+                <!-- Track 1 -->
+                <line x1="24" y1="22" x2="424" y2="22" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2" />
+                <rect x="52" y="14" width="120" height="16" rx="8" fill="#385BFF" />
+                <rect x="210" y="14" width="150" height="16" rx="8" fill="#6DE3C5" fill-opacity="0.8" />
+                <!-- Diamond Keyframes -->
+                <polygon points="52,22 58,16 64,22 58,28" fill="#FFFFFF" />
+                <polygon points="172,22 178,16 184,22 178,28" fill="#FFFFFF" />
+
+                <!-- Track 2 -->
+                <line x1="24" y1="46" x2="424" y2="46" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2" />
+                <rect x="96" y="38" width="180" height="16" rx="8" fill="#FF7468" />
+                <polygon points="96,46 102,40 108,46 102,52" fill="#FFFFFF" />
+                <polygon points="276,46 282,40 288,46 282,52" fill="#FFFFFF" />
+
+                <!-- Animated Timeline Playhead Scrubber -->
+                <g class="animate-scan">
+                  <line x1="120" y1="4" x2="120" y2="64" stroke="#6DE3C5" stroke-width="2.5" />
+                  <polygon points="113,4 127,4 120,13" fill="#6DE3C5" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="lg:col-span-6 order-1 lg:order-2 reveal reveal-delay-1">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3.5 py-1 rounded-full bg-coral text-soft font-display text-xs font-bold tracking-[0.2em]">VISION 04</span>
+            <span class="font-display text-xs tracking-[0.22em] text-coral font-semibold">MOTION / ANIMATION / MEDIA</span>
+          </div>
+
+          <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+            VIDEO / <span class="text-stroke-light">MOTION</span>
+          </h2>
+
+          <p class="text-2xl sm:text-3xl font-bold text-coral leading-snug mb-5">
+            동영상 콘텐츠의 시대, 차세대 미디어를 준비하는 디자인
+          </p>
+
+          <p class="text-base sm:text-lg text-soft/80 leading-relaxed mb-8">
+            영상과 모션 그래픽을 활용해 정적인 디자인을 넘어 움직임과 이야기를 전달하는 콘텐츠를 제작합니다.
+          </p>
+
+          <!-- Curriculum Tag Box -->
+          <div class="glass-card-dark rounded-2xl p-6">
+            <div class="font-display text-xs tracking-[0.2em] text-coral font-bold uppercase mb-3">RELATED CURRICULUM // 관련 교과목</div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-coral/25 border border-coral/50 text-sm font-semibold text-soft">모션그래픽스</span>
+              <span class="px-4 py-2 rounded-xl bg-electric/25 border border-electric/50 text-sm font-semibold text-soft">영상디자인</span>
+              <span class="px-4 py-2 rounded-xl bg-mint/15 border border-mint/40 text-sm font-semibold text-mint">미디어 영상 프로젝트</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =========================================================
+       SECTION 04. EDUCATION / 교육 목표 (DESIGN YOUR FUTURE)
+  ========================================================= -->
+  <section id="education" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-soft text-navy bg-studio-grid-light overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-electric/10 border border-electric/20 mb-4">
+            <span class="w-2 h-2 rounded-full bg-electric"></span>
+            <span class="font-display text-xs font-bold tracking-[0.2em] text-electric uppercase">SECTION 04 // EDUCATIONAL GOALS</span>
+          </div>
+          <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy">
+            DESIGN YOUR <span class="text-electric">FUTURE</span>
+          </h2>
+        </div>
+        <p class="text-base sm:text-lg font-medium text-navy/80 max-w-md leading-relaxed">
+          미디어 환경 변화에 대응하는 실무형 교육과정을 통해 다양한 디자인 분야의 전문성을 기릅니다.
+        </p>
+      </div>
+
+      <!-- 5 Interactive Graphic Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+        
+        <!-- Goal Card 01 -->
+        <div class="reveal lg:col-span-2 group relative rounded-3xl bg-white p-8 border border-navy/10 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-electric/10 group-hover:scale-150 transition-transform duration-500"></div>
+          <div class="flex items-center justify-between mb-10">
+            <span class="font-syne text-3xl font-extrabold text-electric">01</span>
+            <div class="w-11 h-11 rounded-xl bg-navy text-mint flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M8 20h8M12 16v4" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-2 relative z-10">웹·모바일 디자인</h3>
+          <p class="text-sm text-navy/65 relative z-10">디지털 플랫폼과 사용자 인터페이스를 아우르는 스마트 미디어 디자인 역량</p>
+        </div>
+
+        <!-- Goal Card 02 -->
+        <div class="reveal reveal-delay-1 lg:col-span-2 group relative rounded-3xl bg-white p-8 border border-navy/10 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-coral/15 group-hover:scale-150 transition-transform duration-500"></div>
+          <div class="flex items-center justify-between mb-10">
+            <span class="font-syne text-3xl font-extrabold text-coral">02</span>
+            <div class="w-11 h-11 rounded-xl bg-navy text-coral flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-2 relative z-10">영상 콘텐츠 디자인</h3>
+          <p class="text-sm text-navy/65 relative z-10">모션 그래픽과 스토리텔링 기반의 역동적인 뉴미디어 영상 제작</p>
+        </div>
+
+        <!-- Goal Card 03 -->
+        <div class="reveal reveal-delay-2 lg:col-span-2 group relative rounded-3xl bg-white p-8 border border-navy/10 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-mint/25 group-hover:scale-150 transition-transform duration-500"></div>
+          <div class="flex items-center justify-between mb-10">
+            <span class="font-syne text-3xl font-extrabold text-navy">03</span>
+            <div class="w-11 h-11 rounded-xl bg-electric text-soft flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-2 relative z-10">미디어 융합 브랜딩</h3>
+          <p class="text-sm text-navy/65 relative z-10">온·오프라인 경계를 허무는 통합 브랜드 아이덴티티 및 패키지 설계</p>
+        </div>
+
+        <!-- Goal Card 04 (Wider Bottom Card) -->
+        <div class="reveal reveal-delay-1 lg:col-span-3 group relative rounded-3xl bg-navy text-soft p-8 sm:p-9 shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-electric/30 rounded-full blur-2xl group-hover:bg-mint/30 transition-colors"></div>
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-syne text-3xl font-extrabold text-mint">04</span>
+            <span class="font-display text-xs tracking-[0.2em] text-soft/60 uppercase">CREATIVE PLANNING</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-soft mb-2">창의적인 콘텐츠 기획 및 제작</h3>
+          <p class="text-sm text-soft/75">아이디어 발상부터 콘셉트 도출, 시각화 구현까지 전 과정을 주도하는 크리에이티브 디렉팅</p>
+        </div>
+
+        <!-- Goal Card 05 (Wider Bottom Card) -->
+        <div class="reveal reveal-delay-2 lg:col-span-3 group relative rounded-3xl bg-gradient-to-br from-electric to-[#223EC7] text-soft p-8 sm:p-9 shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+          <div class="absolute bottom-0 right-0 w-40 h-40 bg-coral/35 rounded-full blur-2xl"></div>
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-syne text-3xl font-extrabold text-soft">05</span>
+            <span class="font-display text-xs tracking-[0.2em] text-mint uppercase">PRACTICAL COMPETENCE</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-soft mb-2">실무 중심의 디자인 역량 강화</h3>
+          <p class="text-sm text-soft/85">산업 현장과 직결되는 프로젝트 중심 수업을 통한 즉시 투입 가능한 실전 포트폴리오 완성</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 05. ADVANTAGE / 전공의 경쟁력 (WHY MEDIA DESIGN?)
+  ========================================================= -->
+  <section id="advantage" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-navy text-soft bg-studio-grid-dark overflow-hidden">
+    <div class="absolute top-1/2 -left-24 w-[460px] h-[460px] bg-mint/15 rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="absolute top-10 right-10 w-[380px] h-[380px] bg-electric/25 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Left Sticky Editorial Column -->
+      <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 mb-5">
+          <span class="w-2 h-2 rounded-full bg-coral"></span>
+          <span class="font-display text-xs font-bold tracking-[0.2em] text-mint uppercase">SECTION 05 // COMPETITIVENESS</span>
+        </div>
+
+        <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] mb-6">
+          WHY<br />
+          <span class="bg-gradient-to-r from-mint via-electric to-coral bg-clip-text text-transparent">MEDIA</span><br />
+          DESIGN?
+        </h2>
+
+        <p class="text-base sm:text-lg text-soft/80 leading-relaxed mb-8">
+          수원여자대학교 미디어디자인전공만의 체계적인 학생 지원 프로그램과 실무 중심 커리큘럼으로 차별화된 경쟁력을 완성합니다.
+        </p>
+
+        <!-- Decorative Abstract Graphic Card -->
+        <div class="glass-card-dark rounded-3xl p-6 flex items-center gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-electric to-mint flex items-center justify-center shrink-0 text-navy font-syne font-extrabold text-xl">
+            +V
+          </div>
+          <div>
+            <div class="font-display text-xs tracking-[0.18em] text-mint font-bold uppercase mb-1">+VALUE EDUCATION</div>
+            <div class="text-sm sm:text-base font-semibold text-soft">실무 역량과 진로 설계를 함께 지원하는 전공 특화 프로그램</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Verified Competitive Advantages List -->
+      <div class="lg:col-span-7 flex flex-col gap-5">
+        
+        <!-- Advantage 01 -->
+        <div class="reveal glass-card-dark rounded-3xl p-7 sm:p-8 flex items-start gap-5 hover:border-mint/50 hover:bg-white/[0.08] transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-electric/25 border border-electric/50 text-mint font-syne font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-mint group-hover:text-navy transition-colors">
+            01
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-soft mb-1.5 group-hover:text-mint transition-colors">
+              무료 특강 및 자격증 응시료 지원
+            </h3>
+            <p class="text-sm sm:text-base text-soft/70 leading-relaxed">
+              디자인 전문 자격 취득과 직무 역량 향상을 위한 전공 맞춤형 무료 특강 및 응시료 지원 혜택을 제공합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Advantage 02 -->
+        <div class="reveal reveal-delay-1 glass-card-dark rounded-3xl p-7 sm:p-8 flex items-start gap-5 hover:border-mint/50 hover:bg-white/[0.08] transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-electric/25 border border-electric/50 text-mint font-syne font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-mint group-hover:text-navy transition-colors">
+            02
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-soft mb-1.5 group-hover:text-mint transition-colors">
+              전공 동아리 활동 지원
+            </h3>
+            <p class="text-sm sm:text-base text-soft/70 leading-relaxed">
+              창작 아이디어 교류와 프로젝트 협업을 활성화하는 전공 동아리 운영을 적극 지원합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Advantage 03 -->
+        <div class="reveal reveal-delay-2 glass-card-dark rounded-3xl p-7 sm:p-8 flex items-start gap-5 hover:border-coral/50 hover:bg-white/[0.08] transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-coral/25 border border-coral/50 text-coral font-syne font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-coral group-hover:text-soft transition-colors">
+            03
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-soft mb-1.5 group-hover:text-coral transition-colors">
+              공모전 참가 및 상표·특허 출원 지원
+            </h3>
+            <p class="text-sm sm:text-base text-soft/70 leading-relaxed">
+              국내외 디자인 공모전 출품과 학생 창작물의 지식재산권(상표·특허) 출원을 체계적으로 뒷받침합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Advantage 04 -->
+        <div class="reveal reveal-delay-3 glass-card-dark rounded-3xl p-7 sm:p-8 flex items-start gap-5 hover:border-mint/50 hover:bg-white/[0.08] transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-electric/25 border border-electric/50 text-mint font-syne font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-mint group-hover:text-navy transition-colors">
+            04
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-soft mb-1.5 group-hover:text-mint transition-colors">
+              학과 활동을 통한 실무 경험과 진로 역량 강화
+            </h3>
+            <p class="text-sm sm:text-base text-soft/70 leading-relaxed">
+              전시회, 산학 연계 프로젝트 등 다채로운 학과 활동을 통해 현장 감각과 개인별 진로 역량을 키웁니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Advantage 05 -->
+        <div class="reveal reveal-delay-4 glass-card-dark rounded-3xl p-7 sm:p-8 flex items-start gap-5 hover:border-electric/60 hover:bg-white/[0.08] transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-mint/20 border border-mint/40 text-mint font-syne font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-electric group-hover:text-soft transition-colors">
+            05
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-soft mb-1.5 group-hover:text-mint transition-colors">
+              취업과 진학을 동시에 준비할 수 있는 교육과정
+            </h3>
+            <p class="text-sm sm:text-base text-soft/70 leading-relaxed">
+              졸업 후 디자인 에이전시·기업 취업은 물론 전공심화 및 학업 연계를 모두 준비할 수 있는 유연한 교육과정을 운영합니다.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 06. FOOTER
+  ========================================================= -->
+  <footer class="relative bg-navy-dark text-soft pt-20 pb-12 px-4 sm:px-8 border-t border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-10 pb-16 border-b border-white/10">
+        <div>
+          <p class="font-display text-xs sm:text-sm tracking-[0.26em] text-mint font-bold uppercase mb-3">
+            SUWON WOMEN'S UNIVERSITY
+          </p>
+          <h2 class="font-syne text-3xl sm:text-5xl font-extrabold tracking-tight text-soft mb-4">
+            VISUAL DESIGN &amp; <span class="text-electric">MEDIA DESIGN</span>
+          </h2>
+          <p class="font-display text-base sm:text-xl tracking-[0.14em] text-soft/70 font-medium">
+            CREATIVE MINDS, CREATIVE FUTURE.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a href="https://naver.me/GxrHaki1" target="_blank" rel="noopener noreferrer"
+             class="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-electric hover:bg-mint text-soft hover:text-navy font-bold text-sm sm:text-base transition-all duration-300 shadow-xl shadow-electric/25">
+            <span>수원여자대학교 공식 홈페이지</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+
+          <button id="back-to-top" type="button"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-soft font-display text-xs tracking-[0.18em] font-bold transition-colors">
+            <span>TOP</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-soft/50">
+        <p>수원여자대학교 시각디자인과 미디어디자인전공</p>
+        <p class="font-display tracking-[0.16em]">SUWON WOMEN'S UNIVERSITY — MEDIA DESIGN MAJOR</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT (Scroll Reveal, 3D Tilt, Mobile Nav)
+  ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          iconMenu.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+      }
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // 2. Scroll Reveal Animation via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // 3. Subtle Interactive 3D Parallax Tilt on Motion Graphics Stages (Desktop Pointer)
+      const tiltStages = document.querySelectorAll('[data-tilt]');
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+      if (!isTouchDevice) {
+        tiltStages.forEach(stage => {
+          stage.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotateY = x * 12;
+            const rotateX = -y * 12;
+            stage.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+          });
+
+          stage.addEventListener('mouseleave', () => {
+            stage.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          });
+        });
+      }
+
+      // 4. Active Section Highlight in Top Navigation
+      const sections = document.querySelectorAll('section[id], div[id="vision"]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        const scrollPos = window.scrollY + 180;
+
+        ['about', 'vision', 'education', 'advantage'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            const top = el.offsetTop;
+            const height = el.offsetHeight;
+            if (scrollPos >= top && scrollPos < top + height) {
+              current = id;
+            }
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('text-mint');
+          link.classList.add('text-soft/75');
+          if (current && link.getAttribute('href') === `#${current}`) {
+            link.classList.remove('text-soft/75');
+            link.classList.add('text-mint');
+          }
+        });
+      }, { passive: true });
+
+      // 5. Smooth Back-to-Top Button
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수원여자대학교 시각디자인과 · 미디어디자인전공</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scroll-gauge" id="scrollGauge"></div>
+  <canvas class="light-canvas" id="lightCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-ribbon" aria-hidden="true">
+          <i class="r-top"></i>
+          <i class="r-mid"></i>
+          <i class="r-bot"></i>
+        </span>
+        <span class="brand-copy">
+          <strong>미디어디자인전공</strong>
+          <small>SUWON WOMEN'S UNIVERSITY</small>
+        </span>
+      </a>
+
+      <nav class="gnb" id="gnb">
+        <a href="#vision" class="gnb-link">전공비전</a>
+        <a href="#tracks" class="gnb-link">핵심영역</a>
+        <a href="#curriculum" class="gnb-link">교육과정</a>
+        <a href="#gallery" class="gnb-link">영상·작품</a>
+        <a href="#degree" class="gnb-link">3+1·진로</a>
+      </nav>
+
+      <div class="topbar-cta">
+        <a href="http://vdd.co.kr/mediadesign" target="_blank" rel="noopener noreferrer" class="pill-btn">전공안내 ↗</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" id="heroParallax">
+        <!-- 배경 영상 자리: assets/hero.mp4 를 넣으면 재생됨 -->
+        <img class="hero-still" src="assets/brand-landscape.jpg" alt="휘음 브랜드 풍경 그래픽" />
+        <div class="hero-mesh"></div>
+        <div class="hero-veil"></div>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-left">
+          <div class="kicker">VISUAL MEDIA DESIGN · SWWU</div>
+          <h1 class="hero-heading">
+            수원여자대학교<br />
+            <span class="spectrum-text">시각디자인과</span>미디어전공
+          </h1>
+          <p class="hero-sub">
+            웹·모바일 UX/UI, 2D·3D 모션그래픽, 캐릭터 IP, 인터랙티브 브랜딩까지.<br />
+            수원여자대학교 미디어디자인전공은 발상과 연출, 구현이 하나로 이어지는 실무형 크리에이터를 양성합니다.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#gallery" class="btn-crimson">쇼릴 & 작업물 보기</a>
+            <a href="#curriculum" class="btn-amber-ghost">교육과정 탐색</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong class="num" data-target="3">3</strong><span>+1년</span>
+              <small>전문학사·학사학위 연계</small>
+            </div>
+            <div class="metric">
+              <strong class="num" data-target="4">4</strong><span>대 트랙</span>
+              <small>UI/UX·모션·캐릭터·브랜딩</small>
+            </div>
+            <div class="metric">
+              <strong class="num" data-target="30">30</strong><span>% 장학</span>
+              <small>전공심화과정 지원 혜택</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right tilt-card">
+          <div class="stage-frame">
+            <img src="assets/mascot.png" alt="수원여자대학교 미디어디자인전공 마스코트" />
+            <div class="stage-badge">
+              <span class="dot-crimson"></span>
+              <span class="dot-amber"></span>
+              <span class="dot-purple"></span>
+              <strong>MEDIA DESIGN STAGE</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="sec sec-white scroll-band" id="vision">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">VISION & COMPETENCY</span>
+          <h2>왜 미디어디자인전공인가</h2>
+          <p>아이디어의 출발점부터 화면과 공간 위에서 움직이는 결과물까지 높은 완성도로 연결합니다.</p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar tilt-card stagger-item">
+            <span class="pillar-idx idx-red">01</span>
+            <h3>기획·연출·구현의 일관성</h3>
+            <p>사용자 경험 설계, 스토리텔링, 모션 타이밍, 프로토타입 및 퍼블리싱을 유기적으로 연결합니다.</p>
+          </article>
+          <article class="pillar tilt-card stagger-item">
+            <span class="pillar-idx idx-amber">02</span>
+            <h3>실전형 산학·전시 프로젝트</h3>
+            <p>산학 연계 과제와 전시 기획을 통해 실무 기준의 완성도와 크리틱·발표 역량을 다집니다.</p>
+          </article>
+          <article class="pillar tilt-card stagger-item">
+            <span class="pillar-idx idx-purple">03</span>
+            <h3>다매체 확장 크리에이티브</h3>
+            <p>모바일·웹 인터페이스, 영상·3D 모션, 캐릭터 IP, 패키지까지 매체 경계를 넘어 확장합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACKS -->
+    <section class="sec sec-dark scroll-band" id="tracks">
+      <div class="wrap">
+        <div class="sec-head light">
+          <span class="eyebrow amber">CORE TRACKS</span>
+          <h2>전공 핵심 영역</h2>
+          <p>영역을 클릭하면 해당 트랙과 연결된 교과목을 바로 확인할 수 있습니다.</p>
+        </div>
+
+        <div class="track-cards">
+          <button type="button" class="track-item tilt-card theme-red stagger-item" data-filter-track="uxui">
+            <img class="track-image" src="assets/ui-medinavi.jpg" alt="병원 안내 앱 UX/UI 디자인" />
+            <span class="track-code">TRACK 01</span>
+            <h3>웹·모바일 UX/UI</h3>
+            <p>정보구조, 인터페이스 디자인, 인터랙션 흐름, 웹 구현</p>
+            <span class="track-go">관련 과목 보기 →</span>
+          </button>
+
+          <button type="button" class="track-item tilt-card theme-amber stagger-item" data-filter-track="motion">
+            <img class="track-image" src="assets/poster-editorial.png" alt="그래픽 포스터 디자인" />
+            <span class="track-code">TRACK 02</span>
+            <h3>영상·모션·3D</h3>
+            <p>영상 스토리텔링, 2D/3D 모션그래픽, 미디어 연출</p>
+            <span class="track-go">관련 과목 보기 →</span>
+          </button>
+
+          <button type="button" class="track-item tilt-card theme-purple stagger-item" data-filter-track="character">
+            <img class="track-image" src="assets/mascot.png" alt="전공 마스코트 캐릭터 디자인" />
+            <span class="track-code">TRACK 03</span>
+            <h3>캐릭터·엔터테인먼트</h3>
+            <p>캐릭터 기획, 애니메이션, 세계관 및 콘텐츠 확장</p>
+            <span class="track-go">관련 과목 보기 →</span>
+          </button>
+
+          <button type="button" class="track-item tilt-card theme-red stagger-item" data-filter-track="brand">
+            <img class="track-image" src="assets/brand-landscape.jpg" alt="휘음 전통주 브랜드 그래픽" />
+            <span class="track-code">TRACK 04</span>
+            <h3>브랜딩·미디어 패키지</h3>
+            <p>브랜드 아이덴티티, 패키지 시스템, 산학 캡스톤</p>
+            <span class="track-go">관련 과목 보기 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section class="sec sec-tint scroll-band" id="curriculum">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">CURRICULUM</span>
+          <h2>단계별 교육과정</h2>
+          <p>학년별 버튼을 눌러 기초부터 4년제 전공심화까지의 흐름을 살펴보세요.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist">
+          <button type="button" class="filter-btn active" data-grade="all">전체</button>
+          <button type="button" class="filter-btn" data-grade="1">1학년</button>
+          <button type="button" class="filter-btn" data-grade="2">2학년</button>
+          <button type="button" class="filter-btn" data-grade="3">3학년</button>
+          <button type="button" class="filter-btn" data-grade="4">4학년(심화)</button>
+        </div>
+
+        <div class="course-list" id="courseList"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY & VIDEO -->
+    <section class="sec sec-white scroll-band" id="gallery">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">SHOWREEL & WORKS</span>
+          <h2>영상 & 대표 작업 영역</h2>
+          <p>쇼릴 영상 재생과 영역별 상세 모달을 확인할 수 있습니다. assets 폴더에 파일을 넣으면 바로 반영됩니다.</p>
+        </div>
+
+        <div class="reel-panel stagger-item">
+          <div class="reel-player">
+            <!-- 전공 쇼릴 영상 자리: assets/showreel.mp4 -->
+            <img class="reel-poster" src="assets/exhibition-booth.jpg" alt="졸업전시 부스와 브랜드 패키지" />
+          </div>
+          <div class="reel-meta">
+            <span class="tag-pill">SHOWREEL SLOT</span>
+            <h3>미디어디자인전공 쇼릴 & 전시 하이라이트 영상 자리</h3>
+            <p><code>assets/showreel.mp4</code> 파일을 넣으면 바로 재생되고, 없으면 포스터 이미지가 표시됩니다.</p>
+          </div>
+        </div>
+
+        <div class="showcase-grid" id="showcaseGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3+1 & CAREER -->
+    <section class="sec sec-band scroll-band" id="degree">
+      <div class="wrap degree-box">
+        <div>
+          <span class="eyebrow amber">3+1 DEGREE & CAREER</span>
+          <h2>3년 전문학사 + 1년 전공심화<br />4년제 학사학위 연계</h2>
+          <p>실무 역량과 4년제 학사학위를 함께 준비할 수 있으며, 전공심화과정 등록생에게 수업료 30% 장학 혜택이 지원됩니다.</p>
+          <div class="chip-row">
+            <span>UI/UX 디자이너</span>
+            <span>모션·영상 디자이너</span>
+            <span>3D·캐릭터 디자이너</span>
+            <span>브랜드·콘텐츠 기획자</span>
+          </div>
+        </div>
+        <div class="degree-side">
+          <div class="side-card stagger-item">
+            <h4>연계 자격·실무 역량</h4>
+            <p>시각디자인산업기사·기사, 웹디자인개발기능사, 멀티미디어콘텐츠제작전문가 및 산학 현장실습 연계</p>
+          </div>
+          <div class="side-card stagger-item">
+            <h4>전공 포털</h4>
+            <p>수원여자대학교 시각디자인과 미디어디자인전공 공식 안내(vdd.co.kr/mediadesign)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <strong>수원여자대학교 시각디자인과 · 미디어디자인전공</strong>
+      <span>경기도 수원시 권선구 온정로 72</span>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-layer" id="detailModal" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalX" aria-label="닫기">✕</button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-content">
+        <span class="modal-tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-badges" id="modalBadges"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

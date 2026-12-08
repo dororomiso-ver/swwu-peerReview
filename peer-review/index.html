@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹퍼블리싱 기말 과제 · 피어리뷰</title>
+<style>
+  :root {
+    --bg: #f4f3f0;
+    --ink: #1d1d1f;
+    --muted: #6b6b70;
+    --line: #dcdad4;
+    --card: #ffffff;
+    --accent: #c8102e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 32px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .count { font-size: 14px; color: var(--muted); }
+  .count b { color: var(--ink); }
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 32px 56px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 1200px) { main { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 900px)  { main { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px)  { main { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px 16px 40px; gap: 14px; } header { padding: 28px 16px 16px; } }
+  a.card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,.10);
+    border-color: var(--ink);
+    outline: none;
+  }
+  .thumb {
+    aspect-ratio: 16 / 10;
+    background: #e9e7e2;
+    overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .thumb .none {
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+    font-size: 40px; font-weight: 800; color: #c4c1b9;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .no { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
+  .no span { color: var(--accent); }
+  .open { font-size: 12.5px; color: var(--muted); }
+  a.card:hover .open { color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>웹퍼블리싱 기말 과제 피어리뷰</h1>
+    <p>썸네일 클릭 시 작품이 새 창으로 열림.</p>
+  </div>
+  <div class="count">작품 <b id="total"></b>개</div>
+</header>
+
+<main id="grid"></main>
+
+<script>
+    const TOTAL = 16;
+
+  const grid = document.getElementById('grid');
+  document.getElementById('total').textContent = TOTAL;
+
+  for (let i = 1; i <= TOTAL; i++) {
+    const n = String(i).padStart(2, '0');
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = n + '/index.html';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', '작품 ' + n + ' 새 창으로 열기');
+    a.innerHTML =
+      '<div class="thumb"><img src="_thumbs/' + n + '.jpg" alt="" loading="lazy"></div>' +
+      '<div class="meta"><span class="no"><span>No.</span> ' + n + '</span><span class="open">새 창으로 보기 ↗</span></div>';
+    a.querySelector('img').onerror = function () {
+      this.parentNode.innerHTML = '<div class="none">' + n + '</div>';
+    };
+    grid.appendChild(a);
+  }
+</script>
+</body>
+</html>

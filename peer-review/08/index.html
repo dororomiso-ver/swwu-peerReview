@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수원여자대학교 시각디자인과 미디어디자인전공</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans KR & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            rose: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+            },
+            obsidian: '#0B0D12',
+            charcoal: '#141720',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      word-break: keep-all;
+    }
+
+    /* 순수 CSS 히어로 그래픽 배경 */
+    .hero-graphic-bg {
+      background-color: #0B0D12;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(225, 29, 72, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 18% 78%, rgba(251, 113, 133, 0.14) 0%, transparent 42%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 탭 전환 애니메이션 */
+    .tab-panel {
+      animation: fadeSlide 0.35s ease-out forwards;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 antialiased selection:bg-rose-600 selection:text-white">
+
+  <!-- 토스트 알림 (전화번호 복사 피드백용) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 rounded-2xl bg-zinc-900 px-5 py-3.5 text-sm font-medium text-white shadow-2xl border border-zinc-700/80 transition-all">
+    <span class="flex h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+    <span id="toast-msg">복사되었습니다.</span>
+  </div>
+
+  <!-- 1. 상단 Sticky 네비게이션 바 -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+
+      <!-- 장미 로고 + 전공명 -->
+      <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-rose-600/15 border border-rose-500/40 flex items-center justify-center text-rose-400 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300 shadow-inner shrink-0">
+          <!-- 커스텀 장미 SVG 심볼 -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 14c3.5 0 6-2.5 6-6 0-2.2-1.2-4-3-5-.6 1.5-1.8 2.2-3 2.2S9.6 4.5 9 3C7.2 4 6 5.8 6 8c0 3.5 2.5 6 6 6Z"/>
+            <path d="M9.5 8.5c.8 1 2.2 1.5 3.5 1 1.2-.4 2-1.5 1.8-2.7"/>
+            <path d="M12 14v7"/>
+            <path d="M12 18c-2.5 0-4.5-1.2-5-3 2.2-.3 4 .6 5 3Z"/>
+            <path d="M12 19.5c2.2 0 4-1 4.5-2.6-2-.3-3.6.5-4.5 2.6Z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[11px] sm:text-xs font-medium tracking-wider text-zinc-400">수원여자대학교 시각디자인과</span>
+          <span class="text-base sm:text-lg font-bold tracking-tight text-white">미디어디자인전공</span>
+        </div>
+      </a>
+
+      <!-- 데스크톱 내비게이션 메뉴 -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#goal" class="hover:text-rose-400 transition-colors py-2">교육목표</a>
+        <a href="#career" class="hover:text-rose-400 transition-colors py-2">진로 탐색</a>
+        <a href="#contact" class="hover:text-rose-400 transition-colors py-2">연락처</a>
+      </nav>
+
+      <!-- 우측 SNS 아이콘 및 모바일 메뉴 버튼 -->
+      <div class="flex items-center gap-2.5">
+        <!-- 인스타그램 아이콘 -->
+        <a href="https://www.instagram.com/swwu_vd?evlk=YXdncXBpaWtvMXJ0" target="_blank" rel="noopener noreferrer"
+           aria-label="수원여자대학교 시각디자인과 인스타그램" title="Instagram 바로가기"
+           class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:bg-rose-600 hover:border-rose-600 hover:text-white hover:-translate-y-0.5 transition-all duration-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <!-- 유튜브 아이콘 -->
+        <a href="https://youtube.com/channel/UCAOa3qNDa39L0q6STkc4uhA?si=OZMNwWG9LRyB2Ios" target="_blank" rel="noopener noreferrer"
+           aria-label="수원여자대학교 시각디자인과 유튜브" title="YouTube 바로가기"
+           class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:bg-rose-600 hover:border-rose-600 hover:text-white hover:-translate-y-0.5 transition-all duration-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+          </svg>
+        </a>
+
+        <!-- 모바일 햄버거 토글 버튼 -->
+        <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"
+                class="md:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:bg-white/10 transition-colors ml-1">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 py-4">
+      <nav class="flex flex-col space-y-3 text-sm font-medium text-zinc-200">
+        <a href="#goal" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-rose-400">교육목표</a>
+        <a href="#career" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-rose-400">진로 탐색</a>
+        <a href="#contact" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-rose-400">연락처</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. 히어로 섹션 (외부 사진 없이 CSS 그라데이션·그리드 + SVG 장미 그래픽 구성) -->
+  <section class="relative overflow-hidden hero-graphic-bg text-white pt-24 pb-28 sm:pt-32 sm:pb-36">
+    <!-- 우측 장식용 기하학 & 장미 라인 그래픽 -->
+    <div class="pointer-events-none absolute -right-16 top-1/2 -translate-y-1/2 hidden lg:flex items-center justify-center w-[420px] h-[420px] rounded-full border border-rose-500/20 bg-rose-600/5">
+      <div class="w-[300px] h-[300px] rounded-full border border-white/10 flex items-center justify-center">
+        <svg class="w-40 h-40 text-rose-400/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 14c3.5 0 6-2.5 6-6 0-2.2-1.2-4-3-5-.6 1.5-1.8 2.2-3 2.2S9.6 4.5 9 3C7.2 4 6 5.8 6 8c0 3.5 2.5 6 6 6Z"/>
+          <path d="M9.5 8.5c.8 1 2.2 1.5 3.5 1 1.2-.4 2-1.5 1.8-2.7"/>
+          <path d="M12 14v7"/>
+          <path d="M12 18c-2.5 0-4.5-1.2-5-3 2.2-.3 4 .6 5 3Z"/>
+          <path d="M12 19.5c2.2 0 4-1 4.5-2.6-2-.3-3.6.5-4.5 2.6Z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 히어로 메인 콘텐츠 -->
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="inline-flex items-center gap-2 rounded-full bg-rose-600/15 border border-rose-400/40 px-4 py-1.5 text-xs sm:text-sm font-semibold text-rose-200 mb-7">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+        SUWON WOMEN'S UNIVERSITY · MEDIA DESIGN
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6">
+        VISUAL DESIGN<br />
+        <span class="font-normal italic text-rose-400">for</span> NEXT VALUE
+      </h1>
+
+      <div class="max-w-2xl mb-10 space-y-1.5">
+        <p class="text-lg sm:text-2xl font-bold text-white tracking-tight">
+          수원여자대학교 시각디자인과 미디어디자인전공
+        </p>
+        <p class="text-sm sm:text-base text-zinc-300 font-medium">
+          4년제 학사학위 전공심화과정 연계 운영
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3.5">
+        <a href="#goal" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-600 px-7 py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-rose-950/50 hover:bg-rose-500 hover:-translate-y-0.5 transition-all">
+          전공 교육목표 보기
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/swwu_vd?evlk=YXdncXBpaWtvMXJ0" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-2xl bg-white/5 border border-white/20 px-6 py-4 text-sm sm:text-base font-medium text-white hover:bg-white/15 hover:-translate-y-0.5 transition-all">
+          <span>공식 인스타그램</span>
+          <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+        <a href="https://youtube.com/channel/UCAOa3qNDa39L0q6STkc4uhA?si=OZMNwWG9LRyB2Ios" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-2xl bg-white/5 border border-white/20 px-6 py-4 text-sm sm:text-base font-medium text-white hover:bg-white/15 hover:-translate-y-0.5 transition-all">
+          <span>유튜브 채널</span>
+          <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 교육목표 섹션 (상단 배치, '(구) 디지털디자인전공' 배지 포함) -->
+  <section id="goal" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="reveal">
+        <span class="font-display text-xs sm:text-sm font-bold tracking-widest uppercase text-rose-600 block mb-2">
+          Educational Goal
+        </span>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
+            교육목표
+          </h2>
+          <span class="inline-flex items-center rounded-full bg-rose-50 border border-rose-200 px-3.5 py-1 text-xs sm:text-sm font-semibold text-rose-700">
+            (구) 디지털디자인전공
+          </span>
+        </div>
+        <p class="text-base sm:text-lg text-zinc-500 mb-10">
+          급변하는 미디어 환경에 대응하는 차세대 글로벌 디자인 리더를 양성합니다.
+        </p>
+
+        <!-- 공식 교육목표 핵심 박스 -->
+        <div class="relative rounded-3xl bg-zinc-50 border border-zinc-200/80 p-7 sm:p-11 shadow-sm overflow-hidden mb-16">
+          <div class="absolute left-0 top-0 bottom-0 w-2 bg-rose-600"></div>
+          <p class="text-base sm:text-xl text-zinc-800 leading-[1.85] font-normal">
+            시각디자인과 <strong class="font-bold text-zinc-950 underline decoration-rose-400/60 decoration-2 underline-offset-4">미디어디자인전공</strong>은 미디어환경 변화에 따른 디자인 산업에 부응하는
+            <strong class="font-bold text-rose-700">웹/모바일 디자인, 영상 콘텐츠 디자인, 미디어 융합 브랜딩</strong> 등의 미래 경쟁력을 갖춘 교육과정으로 글로벌 시대의 새로운 디자인 트렌드를 연구하며 현장에서 유용하게 적용 가능한 융합미디어 콘텐츠 디자인과정을 통해
+            <strong class="font-bold text-zinc-950">창의산업(Creative Industry)</strong>에 도전하는 차세대 글로벌 디자인 리더를 양성합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 인터랙티브 3대 핵심 교육 트랙 -->
+      <div id="tracks" class="pt-4 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-display text-xs font-bold tracking-widest uppercase text-rose-600 block mb-1.5">
+              Core Curriculum Tracks
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-zinc-900">
+              3대 핵심 교육 트랙
+            </h3>
+          </div>
+
+          <!-- 인터랙티브 필터 탭 버튼 -->
+          <div class="inline-flex flex-wrap gap-2 bg-zinc-100 p-1.5 rounded-2xl border border-zinc-200/70" role="tablist" aria-label="전공 트랙 선택">
+            <button type="button" data-track="all" class="track-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-zinc-900 shadow-sm transition-all">
+              전체보기
+            </button>
+            <button type="button" data-track="web" class="track-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-all">
+              웹/모바일
+            </button>
+            <button type="button" data-track="video" class="track-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-all">
+              영상 콘텐츠
+            </button>
+            <button type="button" data-track="branding" class="track-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-all">
+              미디어 융합 브랜딩
+            </button>
+          </div>
+        </div>
+
+        <!-- 트랙 카드 그리드 -->
+        <div id="track-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- 트랙 01 -->
+          <article data-category="web" class="track-item tab-panel group rounded-3xl border border-zinc-200 bg-white p-8 hover:border-rose-300 hover:shadow-xl hover:shadow-rose-900/5 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-extrabold tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full">
+                  01 · WEB &amp; UI/UX
+                </span>
+                <div class="w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-700 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M3 9h18M9 20V9" />
+                  </svg>
+                </div>
+              </div>
+              <h4 class="text-xl font-bold text-zinc-900 mb-3">웹/모바일 디자인</h4>
+              <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-6">
+                사용자 경험(UX) 리서치와 인터페이스(UI) 설계를 기반으로 반응형 웹, 모바일 앱 및 인터랙티브 디지털 프로덕트를 기획·구현합니다.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-zinc-100 flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#UI/UX설계</span>
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#프로토타이핑</span>
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#웹퍼블리싱</span>
+            </div>
+          </article>
+
+          <!-- 트랙 02 -->
+          <article data-category="video" class="track-item tab-panel group rounded-3xl border border-zinc-200 bg-white p-8 hover:border-rose-300 hover:shadow-xl hover:shadow-rose-900/5 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-extrabold tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full">
+                  02 · MOTION &amp; VIDEO
+                </span>
+                <div class="w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-700 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                </div>
+              </div>
+              <h4 class="text-xl font-bold text-zinc-900 mb-3">영상 콘텐츠 디자인</h4>
+              <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-6">
+                2D/3D 모션그래픽, 뉴미디어 영상 연출, 사운드 인터랙션 등 다양한 디지털 플랫폼에 최적화된 감각적인 시각 영상 콘텐츠를 제작합니다.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-zinc-100 flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#모션그래픽</span>
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#3D시각화</span>
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#뉴미디어영상</span>
+            </div>
+          </article>
+
+          <!-- 트랙 03 -->
+          <article data-category="branding" class="track-item tab-panel group rounded-3xl border border-zinc-200 bg-white p-8 hover:border-rose-300 hover:shadow-xl hover:shadow-rose-900/5 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-extrabold tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full">
+                  03 · CONVERGENCE BRANDING
+                </span>
+                <div class="w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-700 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+              </div>
+              <h4 class="text-xl font-bold text-zinc-900 mb-3">미디어 융합 브랜딩</h4>
+              <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-6">
+                온·오프라인 경계를 넘나드는 디지털 브랜드 아이덴티티와 콘텐츠 IP, AI 융합 크리에이티브를 결합해 확장성 높은 브랜드 경험을 디자인합니다.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-zinc-100 flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#디지털브랜딩</span>
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#콘텐츠IP</span>
+              <span class="text-xs font-medium text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg">#AI융합디자인</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 진로 탐색 섹션 -->
+  <section id="career" class="py-20 sm:py-28 bg-zinc-50 border-t border-zinc-200/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <span class="font-display text-xs sm:text-sm font-bold tracking-widest uppercase text-rose-600 block mb-2">
+        Career &amp; Mentoring
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 mb-3">
+        미디어디자인 진로 탐색
+      </h2>
+      <p class="text-base sm:text-lg text-zinc-500 mb-12">
+        체계적인 취업 및 진로지도를 통해 실무 역량을 갖춘 크리에이티브 디자이너로 성장을 지원합니다.
+      </p>
+
+      <div class="rounded-3xl bg-white border border-zinc-200/80 p-8 sm:p-12 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-rose-600 font-bold text-sm mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              졸업 후 주요 진출 분야
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-zinc-900 mb-4">
+              실무 중심 포트폴리오와 1:1 진로 로드맵
+            </h3>
+            <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+              수원여자대학교 시각디자인과 미디어디자인전공은 산업체 수요를 반영한 프로젝트 수업과 전공심화(4년제 학사학위) 과정을 통해 졸업과 동시에 현장에 투입 가능한 인재를 육성합니다.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 lg:max-w-md lg:justify-end">
+            <span class="px-4 py-2.5 rounded-full bg-zinc-100 text-zinc-800 text-xs sm:text-sm font-semibold hover:bg-rose-50 hover:text-rose-700 transition-colors">UI/UX 디자이너</span>
+            <span class="px-4 py-2.5 rounded-full bg-zinc-100 text-zinc-800 text-xs sm:text-sm font-semibold hover:bg-rose-50 hover:text-rose-700 transition-colors">웹·모바일 프로덕트 디자이너</span>
+            <span class="px-4 py-2.5 rounded-full bg-zinc-100 text-zinc-800 text-xs sm:text-sm font-semibold hover:bg-rose-50 hover:text-rose-700 transition-colors">모션그래픽·영상 디자이너</span>
+            <span class="px-4 py-2.5 rounded-full bg-zinc-100 text-zinc-800 text-xs sm:text-sm font-semibold hover:bg-rose-50 hover:text-rose-700 transition-colors">3D·뉴미디어 아티스트</span>
+            <span class="px-4 py-2.5 rounded-full bg-zinc-100 text-zinc-800 text-xs sm:text-sm font-semibold hover:bg-rose-50 hover:text-rose-700 transition-colors">디지털 브랜드·콘텐츠 디자이너</span>
+            <span class="px-4 py-2.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold">4년제 학사학위 전공심화 진학</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 맨 아래 연락처 푸터 -->
+  <footer id="contact" class="bg-obsidian text-zinc-300 pt-16 pb-12 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start gap-10 pb-10 border-b border-white/10">
+
+        <!-- 좌측: 장미 로고 + 주소 + 담당부서/연락처/진로상담교수/최종수정일 -->
+        <div class="w-full md:w-auto">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-rose-600/15 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 14c3.5 0 6-2.5 6-6 0-2.2-1.2-4-3-5-.6 1.5-1.8 2.2-3 2.2S9.6 4.5 9 3C7.2 4 6 5.8 6 8c0 3.5 2.5 6 6 6Z"/>
+                <path d="M9.5 8.5c.8 1 2.2 1.5 3.5 1 1.2-.4 2-1.5 1.8-2.7"/>
+                <path d="M12 14v7"/>
+                <path d="M12 18c-2.5 0-4.5-1.2-5-3 2.2-.3 4 .6 5 3Z"/>
+                <path d="M12 19.5c2.2 0 4-1 4.5-2.6-2-.3-3.6.5-4.5 2.6Z"/>
+              </svg>
+            </div>
+            <span class="text-lg font-bold text-white tracking-tight">수원여자대학교 시각디자인과 미디어디자인전공</span>
+          </div>
+
+          <p class="text-sm text-zinc-400 mb-4">
+            [16632] 경기도 수원시 권선구 온정로 72 미림관 506호
+          </p>
+
+          <div class="space-y-2 text-sm sm:text-base text-zinc-200 bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
+            <p>
+              <span class="text-zinc-400 font-medium">담당부서 :</span>
+              <span class="font-semibold text-white">시각디자인학과 미디어디자인전공</span>
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-zinc-400 font-medium">연락처 :</span>
+              <a href="tel:031-290-8335" class="font-semibold text-white hover:text-rose-400 transition-colors">031-290-8335</a>
+              <span class="text-zinc-500 text-sm">(Fax : 031-290-8348)</span>
+              <button type="button" onclick="copyText('031-290-8335', '학과사무실 번호가 복사되었습니다.')"
+                      class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-600 text-xs font-medium text-zinc-200 hover:text-white transition-colors">
+                번호복사
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-zinc-400 font-medium">진로상담교수 :</span>
+              <span class="font-semibold text-white">조윤성 교수</span>
+              <a href="tel:031-290-8324" class="font-semibold text-rose-300 hover:text-rose-400 transition-colors">031-290-8324</a>
+              <button type="button" onclick="copyText('031-290-8324', '진로상담교수 연락처가 복사되었습니다.')"
+                      class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-600 text-xs font-medium text-zinc-200 hover:text-white transition-colors">
+                번호복사
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 pt-1 border-t border-white/5">
+              <span>최종수정일 :</span>
+              <time datetime="2026-11-17T18:18" class="text-zinc-300 font-medium">2026-11-17 18:18</time>
+            </p>
+          </div>
+        </div>
+
+        <!-- 우측: 공식 SNS 채널 링크 -->
+        <div class="flex flex-col md:items-end gap-3">
+          <span class="text-xs font-medium text-zinc-400">공식 SNS 채널 바로가기</span>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.instagram.com/swwu_vd?evlk=YXdncXBpaWtvMXJ0" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-sm font-medium text-white hover:bg-rose-600 hover:border-rose-600 transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              Instagram
+            </a>
+            <a href="https://youtube.com/channel/UCAOa3qNDa39L0q6STkc4uhA?si=OZMNwWG9LRyB2Ios" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-sm font-medium text-white hover:bg-rose-600 hover:border-rose-600 transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+              YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 카피라이트 -->
+      <div class="pt-7 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-500">
+        <p>Copyright 2026 수원여자대학교 시각디자인과 미디어디자인전공 All rights reserved.</p>
+        <p>Department of Visual Design · Media Design Major</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 인터랙션 스크립트 -->
+  <script>
+    // 1. 모바일 메뉴 토글
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (forceClose || !isHidden) {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // 2. 전공 트랙 필터 탭 인터랙션
+    const trackTabs = document.querySelectorAll('.track-tab');
+    const trackItems = document.querySelectorAll('.track-item');
+    const cardsContainer = document.getElementById('track-cards-container');
+
+    trackTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const selected = tab.getAttribute('data-track');
+
+        trackTabs.forEach(t => {
+          t.classList.remove('bg-white', 'text-zinc-900', 'font-bold', 'shadow-sm');
+          t.classList.add('text-zinc-600', 'font-medium');
+        });
+        tab.classList.add('bg-white', 'text-zinc-900', 'font-bold', 'shadow-sm');
+        tab.classList.remove('text-zinc-600', 'font-medium');
+
+        if (selected === 'all') {
+          cardsContainer.classList.remove('md:grid-cols-1', 'max-w-2xl');
+          cardsContainer.classList.add('md:grid-cols-3');
+        } else {
+          cardsContainer.classList.remove('md:grid-cols-3');
+          cardsContainer.classList.add('md:grid-cols-1', 'max-w-2xl');
+        }
+
+        trackItems.forEach(item => {
+          const category = item.getAttribute('data-category');
+          if (selected === 'all' || category === selected) {
+            item.classList.remove('hidden');
+            item.classList.remove('tab-panel');
+            void item.offsetWidth;
+            item.classList.add('tab-panel');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. 클립보드 복사 및 토스트 메시지
+    let toastTimer;
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // 4. 스크롤 등장 애니메이션 (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

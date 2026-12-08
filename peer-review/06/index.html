@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수원여자대학교 시각디자인과 미디어전공</title>
+  <meta name="description" content="수원여자대학교 시각디자인과 미디어디자인전공 — 실무형 미디어 콘텐츠 디자인 전문가를 양성합니다.">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 건너뛰기 링크 -->
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="inner site-header__inner">
+      <h1 class="logo">
+        <a href="./">
+          <img src="images/Asset_1수원여자대학교로고_1_1.svg" alt="수원여자대학교" width="231" height="52">
+          <span class="logo__major">시각디자인과 미디어전공</span>
+        </a>
+      </h1>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="gnb">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="sr-only">주 메뉴 열기</span>
+      </button>
+
+      <nav id="gnb" class="gnb" aria-label="주 메뉴">
+        <ul class="gnb__list">
+          <li><a href="index.html" aria-current="page">학과소개</a></li>
+          <li><a href="major.html">전공안내</a></li>
+          <li><a href="curriculum.html">교육과정</a></li>
+          <li><a href="gallery.html">작품갤러리</a></li>
+          <li><a href="admission.html">입학안내</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 메인 배너 (배경 영상) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h2 id="hero-title" class="sr-only">미디어디자인전공 소개 영상</h2>
+
+      <!-- 장식용 배경 영상: 스크린리더/키보드 포커스에서 제외 -->
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__poster"></div>
+        <div class="hero__video">
+          <div id="hero-player"></div>
+        </div>
+        <!-- 유튜브를 쓸 수 없을 때(file:// 실행, 재생 오류) 사용하는 로컬 영상 -->
+        <video class="hero__local" muted loop playsinline preload="none" tabindex="-1"></video>
+      </div>
+
+      <p class="sr-only">미디어디자인전공 학생들의 작업 모습과 전시 현장을 담은 배경 영상이 자동으로 재생됩니다. 소리는 나지 않습니다.</p>
+
+      <!-- WCAG 2.2.2 대응: 평소엔 보이지 않고 키보드 포커스 시에만 나타나는 정지 버튼 -->
+      <button type="button" class="hero__toggle" aria-pressed="false" hidden>배경 영상 일시정지</button>
+    </section>
+
+    <div class="content">
+      <div class="inner content__inner">
+        <div class="content__main">
+          <!-- 교육목표 -->
+          <section id="about" class="goal" aria-labelledby="goal-title">
+            <h2 id="goal-title" class="section-title">교육목표</h2>
+            <p class="goal__lead">
+              실무형 미디어 콘텐츠 디자인 전문가를 양성하는<br>
+              +Value 교육의 중심, 미디어디자인 전공
+            </p>
+            <p class="goal__desc">
+              시각디자인학과 미디어디자인 전공은 미디어환경 변화에 따른 디자인 산업에 부응하는 웹/모바일 디자인,
+              영상 콘텐츠 디자인, 미디어 융합 브랜딩 등의 미래 경쟁력을 갖춘 교육과정으로 글로벌 시대의 새로운
+              디자인 트렌드를 연구하며 현장에서 유용하게 적용 가능한 융합미디어 콘텐츠 디자인 과정을 통해
+              창의산업(Creative Industry)에 도전하는 차세대 글로벌 디자인 리더를 양성합니다.
+            </p>
+          </section>
+
+          <!-- What we do -->
+          <section id="major" class="what" aria-labelledby="what-title">
+            <h2 id="what-title" class="section-title section-title--en" lang="en">What we do</h2>
+            <ul class="what__list">
+              <li class="what__item">
+                <img class="what__icon" src="images/streamline-freehand-color_responsive-design-monitor-phone.svg" alt="" width="80" height="80">
+                <h3 class="what__title">웹·모바일</h3>
+                <p class="what__text">디지털로 만나는 새로운 경험</p>
+              </li>
+              <li class="what__item">
+                <img class="what__icon" src="images/streamline-freehand-color_video-player-movie.svg" alt="" width="80" height="80">
+                <h3 class="what__title">영상·모션</h3>
+                <p class="what__text">움직임으로 완성되는 이야기</p>
+              </li>
+              <li class="what__item">
+                <img class="what__icon" src="images/streamline-freehand-color_famous-character-starwars-r2d2.svg" alt="" width="80" height="80">
+                <h3 class="what__title">브랜딩·캐릭터</h3>
+                <p class="what__text">브랜드에 가치를 더하는 디자인</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- 작품 갤러리 (세로 슬라이드) -->
+        <section id="gallery" class="gallery" aria-labelledby="gallery-title" aria-roledescription="캐러셀">
+          <h2 id="gallery-title" class="sr-only">작품 갤러리</h2>
+          <div class="gallery__card">
+            <button type="button" class="gallery__btn gallery__btn--prev" aria-controls="gallery-list">
+              <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true" focusable="false"><path d="M22 17L15 11L8 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="sr-only">이전 작품 보기</span>
+            </button>
+
+            <div class="gallery__viewport">
+              <ul id="gallery-list" class="gallery__list">
+                <li class="gallery__item"><img src="images/4dece2d4375a4.jpg" alt="브랜드 전시 부스 작품 GREEN BRIN: 초록색 벽면, 모니터, 로고가 찍힌 상자와 흰색 판매대로 꾸민 팝업 공간" width="700" height="466"></li>
+                <li class="gallery__item"><img src="images/71acc082180db.jpg" alt="3D 캐릭터 작품: 빨간 양말이 걸린 벽 앞, 눈 덮인 크리스마스 트리 옆에서 빛나는 별을 든 캐릭터" width="699" height="393"></li>
+                <li class="gallery__item"><img src="images/image_1.png" alt="3D 공간 작품 소소서가: 덩굴 식물과 꽃 모양 조명이 달린 분홍빛 아치형 방, 체크무늬 테이블과 칠판 간판" width="1267" height="880"></li>
+              </ul>
+            </div>
+
+            <button type="button" class="gallery__btn gallery__btn--next" aria-controls="gallery-list">
+              <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true" focusable="false"><path d="M22 13L15 19L8 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="sr-only">다음 작품 보기</span>
+            </button>
+            <p class="sr-only gallery__status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- 슬로건 -->
+      <section class="slogan" aria-label="슬로건">
+        <div class="inner">
+          <div class="slogan__paper">
+            <svg class="slogan__clip" viewBox="0 0 40 80" aria-hidden="true" focusable="false">
+              <path d="M14 70V18a8 8 0 0 1 16 0v46a12 12 0 0 1-24 0V24" fill="none" stroke="#9fb4d8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="slogan__quote">“디자인, 그 이상의 가능성”</p>
+            <p class="slogan__text">수원여자대학교 시각디자인과 미디어전공과 함께하세요.</p>
+            <svg class="slogan__star slogan__star--1" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffe27a" stroke="#d9b440" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <svg class="slogan__star slogan__star--2" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd84d" stroke="#333" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="16" cy="19" r="1.4" fill="#333"/><circle cx="24" cy="19" r="1.4" fill="#333"/>
+              <path d="M17 24q3 2.5 6 0" fill="none" stroke="#333" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="inner site-footer__inner">
+      <div class="site-footer__info">
+        <p class="site-footer__name">수원여자대학교 시각디자인과</p>
+        <address class="site-footer__addr">[16632] 경기도 수원시 권선구 온정로 72 미림관 506호</address>
+      </div>
+      <p class="site-footer__contact">
+        미디어디자인전공
+        <span>Tel : <a href="tel:0312908335">031-290-8335</a></span>
+        <span>/ Fax : 031-290-8348</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 이동 -->
+  <button type="button" class="to-top">
+    <img class="to-top__icon" src="images/bytesize_chevron-top.svg" alt="" width="30" height="30">
+    <span class="to-top__text">TOP</span>
+    <span class="sr-only">페이지 맨 위로 이동</span>
+  </button>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

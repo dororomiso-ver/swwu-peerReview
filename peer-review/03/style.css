@@ -1,0 +1,33 @@
+style.css
+:root {
+  --bg-dark: #090b10;
+  --bg-card: #121622;
+  --bg-card-hover: #181e2e;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --text-main: #f4f6fb;
+  --text-sub: #9aa4b8;
+  --accent-primary: #5b6cff;
+  --accent-secondary: #00d2ff;
+  --gradient-main: linear-gradient(135deg, #5b6cff 0%, #00d2ff 100%);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(14px);
+  background: rgba(9, 11, 16, 0.78);
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .curriculum-panel { grid-template-columns: 1fr; }
+  .career-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
